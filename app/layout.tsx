@@ -1,10 +1,13 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { AppProviders } from '@/providers/app-providers'
+import { themeInitScript } from '@/lib/theme'
 import './globals.css'
 
 export const metadata: Metadata = {
   title: 'AirWise AI — Breathe smarter. Live healthier.',
-  description: 'Understand local air quality, get practical daily guidance, and explore lower-emission choices with AirWise AI.',
+  description:
+    'Understand local air quality, get practical daily guidance, and explore lower-emission choices with AirWise AI.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -38,9 +41,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className="antialiased">
-        {children}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <AppProviders>{children}</AppProviders>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

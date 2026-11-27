@@ -1,0 +1,129 @@
+'use client'
+
+import { useMemo, useState } from 'react'
+import { AqiCard } from '@/components/dashboard/aqi-card'
+import { CityPicker } from '@/components/dashboard/city-picker'
+import { AssistantPanel } from '@/components/dashboard/assistant-panel'
+import { CommunityActions } from '@/components/dashboard/community-actions'
+import { DailyPlan } from '@/components/dashboard/daily-plan'
+import { DashboardFooter } from '@/components/dashboard/dashboard-footer'
+import { FamilyProtection } from '@/components/dashboard/family-protection'
+import { ImpactSimulator } from '@/components/dashboard/impact-simulator'
+import { IndoorAir } from '@/components/dashboard/indoor-air'
+import { PollutantGrid } from '@/components/dashboard/pollutant-grid'
+import { SettingsPanel } from '@/components/dashboard/settings-panel'
+import { TrendPanel } from '@/components/dashboard/trend-panel'
+import { WeatherCard } from '@/components/dashboard/weather-card'
+import { MobileNav } from '@/components/layout/mobile-nav'
+import { Sidebar } from '@/components/layout/sidebar'
+import { Topbar } from '@/components/layout/topbar'
+import { Notice } from '@/components/ui/notice'
+import { useAirQuality } from '@/hooks/use-air-quality'
+import { CITIES } from '@/lib/cities'
+import { getAqiStatus } from '@/lib/aqi'
+import { createRecommendations } from '@/lib/recommendations'
+import type { AssistantLanguage } from '@/lib/types'
+
+export function AirWiseDashboard() {
+  const [selectedCity, setSelectedCity] = useState(CITIES[0])
+  const [activeNav, setActiveNav] = useState('Overview')
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
+  const [language, setLanguage] = useState<AssistantLanguage>('en')
+  const [sessionKey, setSessionKey] = useState(0)
+  const { reading, loading, liveError, cacheHit, usedFallback, refresh } =
+    useAirQuality(selectedCity)
+  const status = getAqiStatus(reading.aqi)
+  const recommendations = useMemo(
+    () => createRecommendations(reading.aqi, reading.temperature),
+    [reading.aqi, reading.temperature],
+  )
+
+  function resetSession() {
+    setSelectedCity(CITIES[0])
+    setLanguage('en')
+    setActiveNav('Overview')
+    setMobileNavOpen(false)
+    setSessionKey((current) => current + 1)
+  }
+
+  return (
+    <>
+      <Sidebar activeNav={activeNav} onNavigate={setActiveNav} />
+      <MobileNav
+        open={mobileNavOpen}
+        activeNav={activeNav}
+        onNavigate={setActiveNav}
+        onClose={() => setMobileNavOpen(false)}
+      />
+      <main className="main-content" id="overview">
+        <Topbar
+          activeNav={activeNav}
+          language={language}
+          isDemo={reading.isDemo}
+          onLanguageChange={setLanguage}
+          onOpenNav={() => setMobileNavOpen(true)}
+        />
+        <div className="dashboard-content">
+          <section className="welcome-row">
+            <div>
+              <p className="eyebrow">
+                YOUR LOCAL AIR BRIEFING <span className="eyebrow-separator">/</span> UPDATED
+                CONDITIONS
+              </p>
+              <h1>Breathe a little easier.</h1>
+              <p className="welcome-copy">
+                A clearer view of today&apos;s air, and a few thoughtful ways to move through it.
+              </p>
+            </div>
+            <CityPicker selectedCity={selectedCity} onSelectCity={setSelectedCity} />
+          </section>
+
+          {liveError ? <Notice>{liveError}</Notice> : null}
+          {!usedFallback && cacheHit ? (
+            <Notice>Showing a recent cached live reading for this location.</Notice>
+          ) : null}
+
+          <section className="hero-grid" aria-label="Current air quality summary">
+            <AqiCard
+              city={selectedCity}
+              reading={reading}
+              status={status}
+              loading={loading}
+              onRefresh={refresh}
+            />
+            <WeatherCard city={selectedCity} reading={reading} />
+          </section>
+
+          <PollutantGrid reading={reading} />
+
+          <section className="content-grid">
+            <TrendPanel city={selectedCity} reading={reading} />
+            <DailyPlan recommendations={recommendations} />
+          </section>
+
+          <section className="lower-grid" key={`lower-${sessionKey}`}>
+            <IndoorAir onExplore={() => setActiveNav('Indoor Air')} />
+            <ImpactSimulator />
+          </section>
+
+          <section className="feature-grid" key={`features-${sessionKey}`}>
+            <FamilyProtection aqi={reading.aqi} status={status} />
+            <CommunityActions />
+          </section>
+
+          <SettingsPanel onReset={resetSession} />
+
+          <AssistantPanel
+            key={`assistant-${sessionKey}`}
+            city={selectedCity}
+            reading={reading}
+            language={language}
+            statusLabel={status.label}
+          />
+
+          <DashboardFooter isDemo={reading.isDemo} />
+        </div>
+      </main>
+    </>
+  )
+}
