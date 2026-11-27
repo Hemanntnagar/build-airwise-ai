@@ -1,9 +1,9 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { ShieldCheck } from 'lucide-react'
 import { Panel } from '@/components/ui/panel'
-import { createFamilyGuidance } from '@/lib/guidance'
+import { createFamilyExposureSummary, createFamilyGuidance } from '@/lib/guidance'
 import type { LifestyleProfile } from '@/lib/profile/schemas'
 import type { AqiStatus } from '@/lib/types'
 import { useSession } from '@/providers/session-provider'
@@ -21,11 +21,19 @@ export function FamilyProtection({ aqi, status, profile }: FamilyProtectionProps
   const [familyFocus, setFamilyFocus] = useState<string[]>(profile.householdFocus)
   const [outdoorMinutes, setOutdoorMinutes] = useState(profile.outdoorMinutesTypical)
   const guidance = createFamilyGuidance(aqi)
+  const exposure = useMemo(
+    () =>
+      createFamilyExposureSummary(aqi, {
+        outdoorMinutesTypical: outdoorMinutes,
+        activityLevel: profile.activityLevel,
+        householdFocus: familyFocus.filter((item): item is LifestyleProfile['householdFocus'][number] =>
+          FAMILY_OPTIONS.includes(item as (typeof FAMILY_OPTIONS)[number]),
+        ),
+      }),
+    [aqi, outdoorMinutes, profile.activityLevel, familyFocus],
+  )
 
-  function pushProfile(
-    nextFocus: string[],
-    nextOutdoorMinutes: number,
-  ) {
+  function pushProfile(nextFocus: string[], nextOutdoorMinutes: number) {
     updateProfile({
       householdFocus: nextFocus.filter(
         (item): item is LifestyleProfile['householdFocus'][number] =>
@@ -40,8 +48,8 @@ export function FamilyProtection({ aqi, status, profile }: FamilyProtectionProps
       id="family-protection"
       className="family-panel"
       eyebrow="HOUSEHOLD CARE"
-      title="Family protection"
-      subtitle="Priorities inform your AI daily plan and rule-based fallbacks."
+      title="Family protection mode"
+      subtitle="Exposure estimates inform planning; severe AQI rules override greener suggestions."
       action={
         <span className="quiet-tag">
           <ShieldCheck size={13} /> General guidance
@@ -74,7 +82,18 @@ export function FamilyProtection({ aqi, status, profile }: FamilyProtectionProps
         <div>
           <b>{aqi === null ? 'AQI unavailable' : `Current US AQI: ${aqi} · ${status.label}`}</b>
           <p>{guidance}</p>
+          {exposure.safetyLead ? <p className="family-safety-lead">{exposure.safetyLead}</p> : null}
         </div>
+      </div>
+      <div
+        className="family-exposure-card"
+        aria-label={`Illustrative outdoor exposure band: ${exposure.band}`}
+      >
+        <span>Planned outdoor exposure (illustrative)</span>
+        <b>
+          {exposure.index} <small>index · {exposure.band}</small>
+        </b>
+        <p>{exposure.explanation}</p>
       </div>
       <label className="outdoor-time-label" htmlFor="outdoor-minutes">
         Planned outdoor activity <b>{outdoorMinutes} min</b>
@@ -93,8 +112,8 @@ export function FamilyProtection({ aqi, status, profile }: FamilyProtectionProps
         }}
       />
       <p className="family-disclaimer">
-        Duration is a planning input only, not a dose or health-risk estimate. Follow local alerts
-        and professional advice.
+        Duration and index are planning inputs only, not a dose or health-risk estimate. Follow local
+        alerts and professional advice.
       </p>
     </Panel>
   )

@@ -54,5 +54,7 @@ describe('createRecommendations', () => {
     expect(severe[0]?.title).toContain('low-exposure')
     expect(calm[0]?.priority).toBe('Medium')
     expect(severe).toHaveLength(4)
+    expect(severe[3]?.title).toMatch(/indoors|low-exposure/i)
+    expect(severe[3]?.explanation).toMatch(/Severe pollution/)
   })
 })

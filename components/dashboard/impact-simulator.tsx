@@ -1,47 +1,81 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Leaf } from 'lucide-react'
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Legend,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts'
 import { Panel } from '@/components/ui/panel'
+import { planGreenCommute } from '@/lib/commute-planner'
 import {
   EMISSION_FACTOR_REFERENCE,
   TRANSPORT_MODE_LABELS,
   TRANSPORT_MODES,
-  calculateEmissions,
+  compareEmissionsScenarios,
   type TransportMode,
 } from '@/lib/emissions'
+import type { AirReading } from '@/lib/types'
 
-export function ImpactSimulator() {
+type ImpactSimulatorProps = {
+  aqi: AirReading['aqi']
+}
+
+export function ImpactSimulator({ aqi }: ImpactSimulatorProps) {
   const [distance, setDistance] = useState(12)
   const [tripsPerWeek, setTripsPerWeek] = useState(10)
   const [occupancy, setOccupancy] = useState(1)
   const [currentMode, setCurrentMode] = useState<TransportMode>('car')
   const [alternativeMode, setAlternativeMode] = useState<TransportMode>('transit')
 
-  const currentEmissions = calculateEmissions({
-    distanceKm: distance,
-    tripsPerWeek,
-    occupancy,
-    mode: currentMode,
-  })
-  const alternativeEmissions = calculateEmissions({
-    distanceKm: distance,
-    tripsPerWeek,
-    occupancy,
-    mode: alternativeMode,
-  })
-  const weeklySavings = currentEmissions.weeklyKg - alternativeEmissions.weeklyKg
+  const commutePlan = useMemo(
+    () =>
+      planGreenCommute({
+        distanceKm: distance,
+        tripsPerWeek,
+        occupancy,
+        currentMode,
+        aqi,
+      }),
+    [distance, tripsPerWeek, occupancy, currentMode, aqi],
+  )
+
+  const whatIf = useMemo(
+    () =>
+      compareEmissionsScenarios(
+        { distanceKm: distance, tripsPerWeek, occupancy, mode: currentMode },
+        { distanceKm: distance, tripsPerWeek, occupancy, mode: alternativeMode },
+      ),
+    [distance, tripsPerWeek, occupancy, currentMode, alternativeMode],
+  )
+
+  const weeklySavings = whatIf.weeklyDeltaKg
+  const chartData = commutePlan.comparisonChart.map((row) => ({
+    name: row.label,
+    emissions: row.emissionsKg,
+    exposure: row.exposureIndex,
+  }))
 
   return (
     <Panel
       id="simulator"
       className="impact-panel"
       eyebrow="YOUR EVERYDAY IMPACT"
-      title="Try a lighter commute"
-      subtitle="Illustrative CO₂ estimate, not a city-AQI prediction."
+      title="Green commute & what-if simulator"
+      subtitle={
+        commutePlan.safetyFirst
+          ? 'Safety-first ranking while air is unhealthy — then CO₂ comparisons.'
+          : 'Illustrative CO₂ and exposure estimate, not a city-AQI prediction.'
+      }
       action={
         <span className="impact-badge">
-          <Leaf size={13} /> Estimate
+          <Leaf size={13} /> {commutePlan.safetyFirst ? 'Safety first' : 'Estimate'}
         </span>
       }
     >
@@ -95,7 +129,7 @@ export function ImpactSimulator() {
               </option>
             ))}
           </select>
-          <label htmlFor="alternative-mode">Alternative</label>
+          <label htmlFor="alternative-mode">What-if alternative</label>
           <select
             id="alternative-mode"
             value={alternativeMode}
@@ -109,16 +143,64 @@ export function ImpactSimulator() {
           </select>
         </div>
       </div>
+
+      <p className="commute-planner-headline">
+        <b>{commutePlan.headline}</b> {commutePlan.headlineExplanation}
+      </p>
+
+      <div
+        className="chart-wrap impact-chart-wrap"
+        role="img"
+        aria-label="Comparison of weekly emissions and illustrative exposure by commute mode"
+      >
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={chartData} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
+            <CartesianGrid stroke="#edf0ef" vertical={false} />
+            <XAxis dataKey="name" tick={{ fill: '#969e9c', fontSize: 10 }} axisLine={false} tickLine={false} />
+            <YAxis yAxisId="left" tick={{ fill: '#969e9c', fontSize: 10 }} axisLine={false} tickLine={false} />
+            <YAxis
+              yAxisId="right"
+              orientation="right"
+              tick={{ fill: '#969e9c', fontSize: 10 }}
+              axisLine={false}
+              tickLine={false}
+            />
+            <Tooltip
+              contentStyle={{ borderRadius: 12, border: '1px solid #e7ece9', fontSize: 12 }}
+              formatter={(value, name) => [
+                value,
+                name === 'emissions' ? 'kg CO₂e / week' : 'Exposure index',
+              ]}
+            />
+            <Legend wrapperStyle={{ fontSize: 11 }} />
+            <Bar yAxisId="left" dataKey="emissions" name="Emissions" fill="#46a375" radius={[4, 4, 0, 0]} />
+            <Bar yAxisId="right" dataKey="exposure" name="Exposure" fill="#7ab8d4" radius={[4, 4, 0, 0]} />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+
+      <ul className="affordable-alt-list">
+        {commutePlan.affordableAlternatives.map((alt) => (
+          <li key={alt.mode}>
+            <b>{alt.label}</b> · {alt.costBand} · {alt.weeklyEmissionsKg.toFixed(2)} kg/week · exposure{' '}
+            {alt.weeklyExposureIndex}
+            <p>{alt.explanation}</p>
+            {alt.safetyCaution ? <p className="alt-safety">{alt.safetyCaution}</p> : null}
+          </li>
+        ))}
+      </ul>
+
       <div className="impact-result">
         <div>
           <span>
             {weeklySavings >= 0
-              ? 'Potential weekly CO₂e savings'
-              : 'Estimated weekly CO₂e increase'}
+              ? 'What-if weekly CO₂e savings'
+              : 'What-if weekly CO₂e increase'}
           </span>
           <b>
             {Math.abs(weeklySavings).toFixed(2)} <small>kg</small>
           </b>
+          <small>{whatIf.explanation}</small>
         </div>
         <span className="result-arrow">
           <Leaf size={18} />
@@ -127,28 +209,29 @@ export function ImpactSimulator() {
       <div className="emissions-comparison">
         <div>
           <span>Current · weekday avg.</span>
-          <b>{(currentEmissions.weeklyKg / 5).toFixed(2)} kg/day</b>
+          <b>{whatIf.current.weekdayAverageKg.toFixed(2)} kg/day</b>
           <small>
-            {currentEmissions.weeklyKg.toFixed(2)} kg/week ·{' '}
-            {(currentEmissions.annualKg / 1000).toFixed(2)} t/year
+            {whatIf.current.weeklyKg.toFixed(2)} kg/week ·{' '}
+            {(whatIf.current.annualKg / 1000).toFixed(2)} t/year
           </small>
         </div>
         <div>
-          <span>Alternative · weekday avg.</span>
-          <b>{(alternativeEmissions.weeklyKg / 5).toFixed(2)} kg/day</b>
+          <span>What-if · weekday avg.</span>
+          <b>{whatIf.alternative.weekdayAverageKg.toFixed(2)} kg/day</b>
           <small>
-            {alternativeEmissions.weeklyKg.toFixed(2)} kg/week ·{' '}
-            {(alternativeEmissions.annualKg / 1000).toFixed(2)} t/year
+            {whatIf.alternative.weeklyKg.toFixed(2)} kg/week ·{' '}
+            {(whatIf.alternative.annualKg / 1000).toFixed(2)} t/year
           </small>
         </div>
       </div>
       <p className="impact-caveat">
-        Planning estimate only. Simplified reference factors in kg CO₂e/passenger-km; actual
-        vehicle, fuel, occupancy and grid mix vary.{' '}
+        Planning estimate only. Simplified reference factors in kg CO₂e/passenger-km; actual vehicle,
+        fuel, occupancy and grid mix vary.{' '}
         <a href={EMISSION_FACTOR_REFERENCE} target="_blank" rel="noreferrer">
           Factor methodology reference
         </a>
-        . Route-level pollution exposure is not modeled; follow local air-quality alerts first.
+        . Route-level pollution exposure is not modeled; follow local air-quality alerts first — severe
+        AQI always overrides sustainability suggestions in this panel.
       </p>
     </Panel>
   )

@@ -54,6 +54,9 @@ export function DailyPlan({ summary, items, source, loading, error, onRefresh }:
                 </div>
                 <b>{item.title}</b>
                 <p>{item.detail}</p>
+                <p className="recommendation-affordable">
+                  <b>Affordable option:</b> {item.affordableAlternative}
+                </p>
                 <p className="recommendation-explanation">
                   <b>Why:</b> {item.explanation}
                 </p>

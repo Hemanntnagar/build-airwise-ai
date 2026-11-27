@@ -9,6 +9,7 @@ export const routineItemSchema = z.object({
   icon: z.enum(['sunrise', 'activity', 'house', 'moon', 'wind']),
   priority: z.enum(['Low', 'Medium', 'High']),
   cost: z.string().trim().min(1).max(40),
+  affordableAlternative: z.string().trim().min(1).max(160).default('No-cost steps first'),
 })
 
 export const dailyRoutineSchema = z.object({

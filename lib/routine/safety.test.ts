@@ -31,6 +31,7 @@ describe('applyRoutineSafetyRules', () => {
           icon: 'activity',
           priority: 'Low',
           cost: 'No cost',
+          affordableAlternative: 'Indoor workout',
         },
         {
           time: 'Morning',
@@ -40,6 +41,7 @@ describe('applyRoutineSafetyRules', () => {
           icon: 'sunrise',
           priority: 'Low',
           cost: 'No cost',
+          affordableAlternative: 'Transit',
         },
         {
           time: 'At home',
@@ -49,6 +51,7 @@ describe('applyRoutineSafetyRules', () => {
           icon: 'house',
           priority: 'Medium',
           cost: 'No cost',
+          affordableAlternative: 'Exhaust fan only when cooking',
         },
       ],
     })

@@ -1763,6 +1763,84 @@ body {
   font-size: 10px;
   line-height: 1.5;
 }
+.impact-chart-wrap {
+  min-height: 210px;
+  margin: 12px 0 14px;
+}
+.commute-planner-headline {
+  font-size: 9px;
+  line-height: 1.55;
+  color: #6a7a70;
+  margin: 0 0 8px;
+}
+.commute-planner-headline b {
+  color: #3f5d49;
+}
+.affordable-alt-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.affordable-alt-list li {
+  font-size: 9px;
+  line-height: 1.5;
+  color: #6d7a72;
+  border: 1px solid #e8eeea;
+  border-radius: 8px;
+  padding: 10px 11px;
+  background: #f9fbfa;
+}
+.affordable-alt-list li b {
+  color: #3d5746;
+}
+.affordable-alt-list li p {
+  margin: 4px 0 0;
+}
+.alt-safety {
+  color: #8a5d3c !important;
+}
+.indoor-tip-meta {
+  display: block;
+  font-size: 8px;
+  color: #93a098;
+  margin-top: 3px;
+}
+.indoor-safety-note {
+  font-size: 8px;
+  color: #8f9994;
+  margin: 0 0 10px;
+}
+.family-exposure-card {
+  margin: 12px 0;
+  padding: 10px 11px;
+  border-radius: 8px;
+  border: 1px solid #e5ece7;
+  background: #f6faf7;
+  font-size: 9px;
+  line-height: 1.5;
+  color: #6c7b72;
+}
+.family-exposure-card b {
+  display: block;
+  color: #356848;
+  font-size: 16px;
+  margin: 4px 0;
+}
+.family-exposure-card b small {
+  font-size: 9px;
+  color: #7b8d82;
+}
+.family-safety-lead {
+  color: #8a5d3c;
+  margin-top: 6px;
+}
+.recommendation-affordable {
+  font-size: 9px;
+  color: #78857c;
+  margin: 4px 0 0;
+}
 .emissions-comparison {
   display: grid;
   grid-template-columns: 1fr 1fr;

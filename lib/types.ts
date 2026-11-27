@@ -70,4 +70,6 @@ export type Recommendation = {
   icon: string
   priority: string
   cost: string
+  explanation: string
+  affordableAlternative: string
 }

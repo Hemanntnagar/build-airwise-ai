@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { calculateEmissions } from '@/lib/emissions'
+import { calculateEmissions, compareEmissionsScenarios } from '@/lib/emissions'
 
 describe('calculateEmissions', () => {
   it('estimates weekly car emissions from distance and trips', () => {
@@ -54,5 +54,24 @@ describe('calculateEmissions', () => {
       mode: 'car',
     })
     expect(result.weeklyKg).toBe(0)
+  })
+
+  it('rejects invalid mode factors gracefully via zero distance', () => {
+    const result = calculateEmissions({
+      distanceKm: Number.POSITIVE_INFINITY,
+      tripsPerWeek: 5,
+      occupancy: 1,
+      mode: 'car',
+    })
+    expect(result.weeklyKg).toBe(0)
+  })
+
+  it('compares what-if scenarios with a signed weekly delta', () => {
+    const comparison = compareEmissionsScenarios(
+      { distanceKm: 10, tripsPerWeek: 5, occupancy: 1, mode: 'car' },
+      { distanceKm: 10, tripsPerWeek: 5, occupancy: 1, mode: 'walk' },
+    )
+    expect(comparison.weeklyDeltaKg).toBeGreaterThan(0)
+    expect(comparison.explanation).toMatch(/Switching saves/)
   })
 })

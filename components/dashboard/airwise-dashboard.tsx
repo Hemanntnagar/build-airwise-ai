@@ -118,8 +118,12 @@ export function AirWiseDashboard() {
           </section>
 
           <section className="lower-grid" key={`lower-${sessionKey}`}>
-            <IndoorAir onExplore={() => setActiveNav('Indoor Air')} />
-            <ImpactSimulator />
+            <IndoorAir
+              reading={reading}
+              profile={profile}
+              onExplore={() => setActiveNav('Indoor Air')}
+            />
+            <ImpactSimulator aqi={reading.aqi} />
           </section>
 
           <section className="feature-grid" key={`features-${sessionKey}`}>

@@ -69,6 +69,7 @@ Rules (must follow):
 - If US AQI is above 150, do not recommend strenuous outdoor exercise; prefer indoor alternatives.
 - If sensitivity is high or household focus includes vulnerable groups, be more cautious when AQI exceeds 100.
 - Each item must include an explainable "explanation" field tying the tip to AQI, weather, and profile inputs.
+- Include "affordableAlternative" with a no-cost or low-cost option when possible; if US AQI is above 150, safety beats sustainability in titles and details.
 - Use 3 to 5 items covering morning, daytime activity, home, and evening when relevant.
 - safetyNotes must remind users that this is general guidance and they should follow local official alerts.
 

@@ -27,12 +27,13 @@ export function createRuleBasedDailyRoutine(context: EnvironmentalContext): Dail
     time: item.time,
     title: item.title,
     detail: item.detail,
-    explanation: explanationForItem(context, item.time, item.priority),
+    explanation: item.explanation || explanationForItem(context, item.time, item.priority),
     icon: ICON_BY_SLOT[index] ?? 'wind',
     priority: item.priority === 'High' || item.priority === 'Medium' || item.priority === 'Low'
       ? item.priority
       : ('Medium' as const),
     cost: item.cost,
+    affordableAlternative: item.affordableAlternative,
   }))
 
   const summary =
