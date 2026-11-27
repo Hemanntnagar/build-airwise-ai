@@ -3,6 +3,7 @@
 import { RefreshCw } from 'lucide-react'
 import { Panel } from '@/components/ui/panel'
 import { useTheme } from '@/hooks/use-theme'
+import { useSession } from '@/providers/session-provider'
 
 type SettingsPanelProps = {
   onReset: () => void
@@ -10,15 +11,24 @@ type SettingsPanelProps = {
 
 export function SettingsPanel({ onReset }: SettingsPanelProps) {
   const { setTheme } = useTheme()
+  const { mode, firebaseEnabled, profile } = useSession()
 
   return (
     <Panel
       id="settings"
       className="settings-panel"
       eyebrow="PREFERENCES & PRIVACY"
-      title="Guest session settings"
-      subtitle="This workspace runs without sign-in. City, language, family focus, and challenge checkmarks last for this visit. The light or dark theme is saved in this browser."
-      action={<span className="quiet-tag">No account connected</span>}
+      title={mode === 'authenticated' ? 'Account settings' : 'Guest session settings'}
+      subtitle={
+        mode === 'authenticated'
+          ? 'Your lifestyle profile syncs to Firebase when configured. City and assistant language still apply to this visit.'
+          : 'Guest mode keeps your lifestyle profile in this browser. Sign in optionally to sync when Firebase is configured.'
+      }
+      action={
+        <span className="quiet-tag">
+          {mode === 'authenticated' ? 'Firebase sync enabled' : 'Local profile only'}
+        </span>
+      }
     >
       <div className="settings-grid">
         <div>
@@ -30,17 +40,21 @@ export function SettingsPanel({ onReset }: SettingsPanelProps) {
           </p>
         </div>
         <div>
-          <b>Assistant</b>
+          <b>AI daily plan</b>
           <p>
-            Gemini via Vercel AI Gateway when available; concise general guidance is used if the
-            service is unavailable.
+            Gemini generates structured routines from live environmental context and your profile.
+            Output is validated, safety-filtered, and rate limited. If AI is unavailable, AirWise
+            falls back to deterministic rule-based tips.
           </p>
         </div>
         <div>
           <b>Accounts & sync</b>
           <p>
-            Firebase sign-in and Firestore sync are not connected in this demo, so no personal
-            profile or activity is uploaded.
+            {firebaseEnabled
+              ? 'Firebase authentication is available. Sign in to store your lifestyle profile in Firestore.'
+              : 'Firebase is not configured in this environment, so profiles stay on-device in guest mode.'}
+            {' '}
+            Sensitivity: {profile.sensitivity}; commute: {profile.commuteMode}.
           </p>
         </div>
       </div>

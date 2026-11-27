@@ -4,19 +4,36 @@ import { useState } from 'react'
 import { ShieldCheck } from 'lucide-react'
 import { Panel } from '@/components/ui/panel'
 import { createFamilyGuidance } from '@/lib/guidance'
+import type { LifestyleProfile } from '@/lib/profile/schemas'
 import type { AqiStatus } from '@/lib/types'
+import { useSession } from '@/providers/session-provider'
 
 const FAMILY_OPTIONS = ['Children', 'Older adults', 'Outdoor workers', 'Extra caution']
 
 type FamilyProtectionProps = {
   aqi: number | null
   status: AqiStatus
+  profile: LifestyleProfile
 }
 
-export function FamilyProtection({ aqi, status }: FamilyProtectionProps) {
-  const [familyFocus, setFamilyFocus] = useState<string[]>([])
-  const [outdoorMinutes, setOutdoorMinutes] = useState(45)
+export function FamilyProtection({ aqi, status, profile }: FamilyProtectionProps) {
+  const { updateProfile } = useSession()
+  const [familyFocus, setFamilyFocus] = useState<string[]>(profile.householdFocus)
+  const [outdoorMinutes, setOutdoorMinutes] = useState(profile.outdoorMinutesTypical)
   const guidance = createFamilyGuidance(aqi)
+
+  function pushProfile(
+    nextFocus: string[],
+    nextOutdoorMinutes: number,
+  ) {
+    updateProfile({
+      householdFocus: nextFocus.filter(
+        (item): item is LifestyleProfile['householdFocus'][number] =>
+          FAMILY_OPTIONS.includes(item as (typeof FAMILY_OPTIONS)[number]),
+      ),
+      outdoorMinutesTypical: nextOutdoorMinutes,
+    })
+  }
 
   return (
     <Panel
@@ -24,7 +41,7 @@ export function FamilyProtection({ aqi, status }: FamilyProtectionProps) {
       className="family-panel"
       eyebrow="HOUSEHOLD CARE"
       title="Family protection"
-      subtitle="Choose optional planning priorities. Nothing is saved in guest mode."
+      subtitle="Priorities inform your AI daily plan and rule-based fallbacks."
       action={
         <span className="quiet-tag">
           <ShieldCheck size={13} /> General guidance
@@ -39,11 +56,13 @@ export function FamilyProtection({ aqi, status }: FamilyProtectionProps) {
               type="checkbox"
               checked={familyFocus.includes(item)}
               onChange={() =>
-                setFamilyFocus((current) =>
-                  current.includes(item)
+                setFamilyFocus((current) => {
+                  const next = current.includes(item)
                     ? current.filter((value) => value !== item)
-                    : [...current, item],
-                )
+                    : [...current, item]
+                  pushProfile(next, outdoorMinutes)
+                  return next
+                })
               }
             />
             <span>{item}</span>
@@ -67,7 +86,11 @@ export function FamilyProtection({ aqi, status }: FamilyProtectionProps) {
         max="180"
         step="15"
         value={outdoorMinutes}
-        onChange={(event) => setOutdoorMinutes(Number(event.target.value))}
+        onChange={(event) => {
+          const next = Number(event.target.value)
+          setOutdoorMinutes(next)
+          pushProfile(familyFocus, next)
+        }}
       />
       <p className="family-disclaimer">
         Duration is a planning input only, not a dose or health-risk estimate. Follow local alerts

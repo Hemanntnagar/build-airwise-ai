@@ -171,11 +171,117 @@ body {
   margin: 4px 0 0;
 }
 .profile-chip {
+  border: none;
+  background: transparent;
   border-top: 1px solid #edf0ee;
   padding: 15px 4px 0;
   display: flex;
   align-items: center;
   gap: 9px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+.auth-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #dfe6e1;
+  background: #fff;
+  color: #4c5a53;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 10px;
+}
+.recommendation-explanation {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #6d7b73;
+  line-height: 1.45;
+}
+.recommendation-explanation b {
+  color: #4a5a51;
+}
+.plan-loading {
+  font-size: 12px;
+  color: #6f7d75;
+  margin: 4px 0 0;
+}
+.onboarding-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(11, 24, 32, 0.55);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.onboarding-card {
+  width: min(520px, 100%);
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid #e6ebe8;
+  padding: 28px;
+  box-shadow: 0 24px 60px rgba(10, 24, 32, 0.16);
+  display: grid;
+  gap: 14px;
+}
+.onboarding-card h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.onboarding-card p {
+  margin: 0;
+  color: #5e6d64;
+  line-height: 1.55;
+}
+.onboarding-field {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+}
+.onboarding-field input,
+.onboarding-field select {
+  border: 1px solid #dfe6e1;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+}
+.onboarding-chip-group {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.onboarding-chip-group legend {
+  width: 100%;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.onboarding-chip-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #dfe6e1;
+  font-size: 11px;
+}
+.onboarding-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.onboarding-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: #6d7b73;
 }
 .profile-avatar,
 .avatar-button {
@@ -1877,4 +1983,22 @@ html.theme-dark body {
   background: #0b1820;
   color: #e5efe9;
   color-scheme: dark;
+}
+.theme-dark .onboarding-card {
+  background: #12222c;
+  border-color: #243640;
+  color: #e5efe9;
+}
+.theme-dark .onboarding-card p,
+.theme-dark .onboarding-note,
+.theme-dark .recommendation-explanation {
+  color: #a8b8b0;
+}
+.theme-dark .onboarding-field input,
+.theme-dark .onboarding-field select,
+.theme-dark .onboarding-chip-group label,
+.theme-dark .auth-chip {
+  background: #0f1c24;
+  border-color: #2a3b45;
+  color: #e5efe9;
 }

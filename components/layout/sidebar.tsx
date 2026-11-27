@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import { NAV_ITEMS, type NavLabel } from '@/lib/navigation'
 import { scrollToSection } from '@/lib/scroll'
+import { useSession } from '@/providers/session-provider'
 
 const NAV_ICONS: Record<NavLabel, LucideIcon> = {
   Overview: Compass,
@@ -76,6 +77,11 @@ export function SidebarBrand() {
 }
 
 export function SidebarFooter() {
+  const { mode, profile, user, openOnboarding } = useSession()
+  const initial = (profile.displayName || user?.displayName || 'Guest').slice(0, 1).toUpperCase()
+  const title = profile.displayName || user?.displayName || 'Guest explorer'
+  const subtitle = mode === 'authenticated' ? 'Signed in · Synced profile' : 'Guest mode · Local profile'
+
   return (
     <div className="side-bottom">
       <div className="side-tip">
@@ -87,14 +93,14 @@ export function SidebarFooter() {
           <p>One shared ride can make a difference.</p>
         </div>
       </div>
-      <div className="profile-chip">
-        <span className="profile-avatar">G</span>
+      <button className="profile-chip" type="button" onClick={openOnboarding}>
+        <span className="profile-avatar">{initial}</span>
         <div>
-          <b>Guest explorer</b>
-          <small>Demo workspace</small>
+          <b>{title}</b>
+          <small>{subtitle}</small>
         </div>
         <ChevronDown size={15} />
-      </div>
+      </button>
     </div>
   )
 }

@@ -21,8 +21,9 @@ import { Notice } from '@/components/ui/notice'
 import { useAirQuality } from '@/hooks/use-air-quality'
 import { CITIES } from '@/lib/cities'
 import { getAqiStatus } from '@/lib/aqi'
-import { createRecommendations } from '@/lib/recommendations'
+import { useDailyRoutine } from '@/hooks/use-daily-routine'
 import type { AssistantLanguage } from '@/lib/types'
+import { useSession } from '@/providers/session-provider'
 
 export function AirWiseDashboard() {
   const [selectedCity, setSelectedCity] = useState(CITIES[0])
@@ -30,12 +31,19 @@ export function AirWiseDashboard() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [language, setLanguage] = useState<AssistantLanguage>('en')
   const [sessionKey, setSessionKey] = useState(0)
+  const { profile, resetSession: resetUserSession } = useSession()
   const { reading, loading, liveError, cacheHit, usedFallback, refresh } =
     useAirQuality(selectedCity)
   const status = getAqiStatus(reading.aqi)
-  const recommendations = useMemo(
-    () => createRecommendations(reading.aqi, reading.temperature),
-    [reading.aqi, reading.temperature],
+  const {
+    routine,
+    loading: routineLoading,
+    error: routineError,
+    refresh: refreshRoutine,
+  } = useDailyRoutine(selectedCity, reading, profile, profile.onboardingCompleted)
+  const planItems = useMemo(
+    () => routine?.items ?? [],
+    [routine?.items],
   )
 
   function resetSession() {
@@ -43,6 +51,7 @@ export function AirWiseDashboard() {
     setLanguage('en')
     setActiveNav('Overview')
     setMobileNavOpen(false)
+    resetUserSession()
     setSessionKey((current) => current + 1)
   }
 
@@ -98,7 +107,14 @@ export function AirWiseDashboard() {
 
           <section className="content-grid">
             <TrendPanel city={selectedCity} reading={reading} />
-            <DailyPlan recommendations={recommendations} />
+            <DailyPlan
+              summary={routine?.summary ?? 'Personalized tips appear after onboarding.'}
+              items={planItems}
+              source={routine?.source ?? 'rules'}
+              loading={routineLoading}
+              error={routineError}
+              onRefresh={() => void refreshRoutine()}
+            />
           </section>
 
           <section className="lower-grid" key={`lower-${sessionKey}`}>
@@ -107,7 +123,12 @@ export function AirWiseDashboard() {
           </section>
 
           <section className="feature-grid" key={`features-${sessionKey}`}>
-            <FamilyProtection aqi={reading.aqi} status={status} />
+            <FamilyProtection
+              key={`family-${profile.updatedAt ?? 'initial'}`}
+              aqi={reading.aqi}
+              status={status}
+              profile={profile}
+            />
             <CommunityActions />
           </section>
 

@@ -19,6 +19,15 @@ export {
   calculateEmissions,
 } from '@/lib/emissions'
 export { createRecommendations } from '@/lib/recommendations'
+export {
+  createDefaultLifestyleProfile,
+  lifestyleProfileSchema,
+  type LifestyleProfile,
+} from '@/lib/profile/schemas'
+export { buildEnvironmentalContext } from '@/lib/routine/context'
+export { createRuleBasedDailyRoutine } from '@/lib/routine/fallback'
+export { applyRoutineSafetyRules } from '@/lib/routine/safety'
+export { dailyRoutineSchema, type DailyRoutineResponse } from '@/lib/routine/schemas'
 export { createFamilyGuidance } from '@/lib/guidance'
 export { createAssistantFallback } from '@/lib/assistant-fallback'
 export {

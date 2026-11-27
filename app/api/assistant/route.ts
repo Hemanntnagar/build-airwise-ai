@@ -1,21 +1,10 @@
 import { generateText, Output } from 'ai'
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
-import { Ratelimit } from '@upstash/ratelimit'
-import { Redis } from '@upstash/redis'
+import { createAirWiseRateLimiter, getRequestClientIp } from '@/lib/api/rate-limit'
 import { getAqiStatus } from '@/lib/airwise'
 
-const redisUrl = process.env.KV_REST_API_URL
-const redisToken = process.env.KV_REST_API_TOKEN
-const rateLimiter =
-  redisUrl && redisToken
-    ? new Ratelimit({
-        redis: new Redis({ url: redisUrl, token: redisToken }),
-        limiter: Ratelimit.slidingWindow(10, '1 m'),
-        prefix: 'airwise:assistant',
-        analytics: false,
-      })
-    : null
+const rateLimiter = createAirWiseRateLimiter('airwise:assistant', 10, '1 m')
 
 const requestSchema = z.object({
   message: z.string().trim().min(1).max(500),
@@ -31,9 +20,7 @@ export async function POST(request: NextRequest) {
   if (!rateLimiter) {
     return NextResponse.json({ error: 'Assistant is temporarily unavailable' }, { status: 503 })
   }
-  const clientIp =
-    request.headers.get('x-real-ip') ??
-    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
+  const clientIp = getRequestClientIp(request)
   if (!clientIp)
     return NextResponse.json({ error: 'Unable to verify request source' }, { status: 400 })
   try {
