@@ -6,7 +6,7 @@ export const NAV_ITEMS = [
   { label: 'Family Protection', sectionId: 'family-protection', badge: null },
   { label: 'Impact Simulator', sectionId: 'simulator', badge: null },
   { label: 'Community', sectionId: 'community', badge: null },
-  { label: 'AI Assistant', sectionId: 'assistant', badge: 'AI' },
+  { label: 'AI Assistant', sectionId: 'assistant', badge: null },
   { label: 'Settings', sectionId: 'settings', badge: null },
 ] as const
 

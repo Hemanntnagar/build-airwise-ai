@@ -12,6 +12,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
+import { LifestyleComparison } from '@/components/editorial/lifestyle-comparison'
 import { Panel } from '@/components/ui/panel'
 import { planGreenCommute } from '@/lib/commute-planner'
 import {
@@ -211,6 +212,14 @@ export function ImpactSimulator({ aqi }: ImpactSimulatorProps) {
           </li>
         ))}
       </ul>
+
+      <LifestyleComparison
+        currentMode={currentMode}
+        alternativeMode={alternativeMode}
+        currentDailyKg={whatIf.current.weekdayAverageKg}
+        alternativeDailyKg={whatIf.alternative.weekdayAverageKg}
+        weeklyDeltaKg={weeklySavings}
+      />
 
       <div className="impact-result">
         <div>

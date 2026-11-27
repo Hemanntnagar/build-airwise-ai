@@ -1,8 +1,22 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { Fraunces, IBM_Plex_Sans } from 'next/font/google'
 import { AppProviders } from '@/providers/app-providers'
 import { themeInitScript } from '@/lib/theme'
 import './globals.css'
+
+const fontDisplay = Fraunces({
+  subsets: ['latin'],
+  variable: '--font-display',
+  display: 'swap',
+})
+
+const fontBody = IBM_Plex_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-body',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   title: 'AirWise AI — Breathe smarter. Live healthier.',
@@ -30,7 +44,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#f7f8f6',
+  themeColor: '#f4f1ea',
   width: 'device-width',
   initialScale: 1,
 }
@@ -41,8 +55,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="antialiased">
+    <html lang="en" suppressHydrationWarning className={`${fontDisplay.variable} ${fontBody.variable}`}>
+      <body className="antialiased font-body">
         <a className="skip-link" href="#overview">
           Skip to main content
         </a>

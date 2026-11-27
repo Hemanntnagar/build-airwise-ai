@@ -1,84 +1,46 @@
 'use client'
 
-import {
-  Activity,
-  House,
-  Moon,
-  RefreshCw,
-  Sparkles,
-  Sunrise,
-  Wind,
-  type LucideIcon,
-} from 'lucide-react'
+import { RefreshCw } from 'lucide-react'
+import { DailyTimeline } from '@/components/editorial/daily-timeline'
 import { Panel } from '@/components/ui/panel'
 import { Notice } from '@/components/ui/notice'
 import type { DailyRoutineItem } from '@/lib/routine/schemas'
-
-const ICONS: Record<DailyRoutineItem['icon'], LucideIcon> = {
-  sunrise: Sunrise,
-  activity: Activity,
-  house: House,
-  moon: Moon,
-  wind: Wind,
-}
+import type { HourlyForecastPoint } from '@/lib/types'
 
 type DailyPlanProps = {
   summary: string
   items: DailyRoutineItem[]
+  hourly: HourlyForecastPoint[]
   source: 'gemini' | 'rules'
   loading: boolean
   error: string
   onRefresh: () => void
 }
 
-export function DailyPlan({ summary, items, source, loading, error, onRefresh }: DailyPlanProps) {
+export function DailyPlan({
+  summary,
+  items,
+  hourly,
+  source,
+  loading,
+  error,
+  onRefresh,
+}: DailyPlanProps) {
   return (
     <Panel
       id="daily-plan"
-      className="plan-panel"
-      eyebrow="A PLAN THAT FITS TODAY"
-      title="Your daily rhythm"
+      className="plan-panel editorial-panel"
+      eyebrow="HOUR BY HOUR"
+      title="Your daily timeline"
       subtitle={summary}
       action={
-        <span className="personalized-tag">
-          <Sparkles size={13} /> {source === 'gemini' ? 'Gemini personalized' : 'Rule-based plan'}
+        <span className="quiet-tag">
+          {source === 'gemini' ? 'Personalized brief' : 'Rule-based brief'}
         </span>
       }
     >
       {error ? <Notice>{error}</Notice> : null}
-      <div className="recommendation-list">
-        {items.slice(0, 4).map((item, index) => {
-          const Icon = ICONS[item.icon] ?? Sunrise
-          return (
-            <div className="recommendation" key={`${item.time}-${index}`}>
-              <div className={`recommendation-icon rec-${index}`}>
-                <Icon size={17} />
-              </div>
-              <div className="recommendation-body">
-                <div className="recommendation-time">
-                  {item.time}
-                  <span className={`priority priority-${item.priority.toLowerCase()}`}>
-                    {item.priority} priority
-                  </span>
-                </div>
-                <b>{item.title}</b>
-                <p>{item.detail}</p>
-                <p className="recommendation-affordable">
-                  <b>Affordable option:</b> {item.affordableAlternative}
-                </p>
-                <p className="recommendation-explanation">
-                  <b>Why:</b> {item.explanation}
-                </p>
-              </div>
-            </div>
-          )
-        })}
-        {loading ? (
-          <p className="plan-loading" role="status">
-            Refreshing your plan…
-          </p>
-        ) : null}
-      </div>
+      <DailyTimeline items={items} hourly={hourly} loading={loading} />
       <button className="text-action" type="button" onClick={onRefresh} disabled={loading}>
         Refresh plan <RefreshCw size={14} />
       </button>

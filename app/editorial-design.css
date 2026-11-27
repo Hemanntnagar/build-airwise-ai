@@ -1,0 +1,651 @@
+/* Editorial field-notes layout — asymmetric, restrained, human-crafted */
+
+.editorial-shell .sidebar {
+  display: none;
+}
+
+.editorial-shell .main-content {
+  margin-left: 0;
+  min-height: 100vh;
+}
+
+.editorial-shell .topbar {
+  display: none;
+}
+
+/* —— Masthead —— */
+.site-masthead {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.masthead-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 0.85rem clamp(1rem, 4vw, 2.25rem);
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+.masthead-menu {
+  display: none;
+}
+
+.masthead-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.masthead-brand em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  font-size: 1.05rem;
+}
+
+.masthead-edition {
+  display: none;
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.masthead-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.masthead-mode {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  padding-right: 0.35rem;
+}
+
+.masthead-profile {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  padding: 0.25rem 0.55rem 0.25rem 0.25rem;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.masthead-profile-text {
+  text-align: left;
+  line-height: 1.25;
+}
+
+.masthead-profile-text b {
+  display: block;
+  font-size: 0.72rem;
+}
+
+.masthead-profile-text small {
+  font-size: 0.65rem;
+  color: var(--text-tertiary);
+}
+
+.masthead-track {
+  display: none;
+  padding: 0.35rem clamp(1rem, 4vw, 2.25rem) 0.5rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+  gap: 0.4rem;
+}
+
+.masthead-track b {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+/* —— Chapter navigation —— */
+.chapter-nav {
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--background) 88%, var(--card));
+}
+
+.chapter-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0;
+  max-width: 80rem;
+  margin-inline: auto;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.chapter-nav--vertical .chapter-nav-list {
+  flex-direction: column;
+  overflow: visible;
+  padding: 1rem 0;
+}
+
+.chapter-nav-link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  border: 0;
+  background: transparent;
+  padding: 0.65rem 0.9rem;
+  cursor: pointer;
+  font: 500 0.78rem var(--font-body);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.chapter-nav--vertical .chapter-nav-link {
+  width: 100%;
+  border-bottom: 0;
+  border-left: 2px solid transparent;
+  padding: 0.7rem 1rem;
+}
+
+.chapter-nav-link:hover {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--secondary) 50%, transparent);
+}
+
+.chapter-nav-link.is-active {
+  color: var(--accent-readable);
+  border-color: var(--accent-readable);
+  font-weight: 600;
+}
+
+.chapter-num {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  min-width: 1.4rem;
+}
+
+.chapter-nav-link.is-active .chapter-num {
+  color: var(--accent-readable);
+}
+
+.chapter-badge {
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+/* —— Canvas & hero —— */
+.editorial-canvas {
+  max-width: 80rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 4vw, 2.5rem) 3rem;
+}
+
+.dispatch-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 0;
+  margin-bottom: 2rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  overflow: hidden;
+}
+
+.dispatch-skyline {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 11rem;
+  grid-row: span 2;
+}
+
+.dispatch-hero-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.5rem 1.65rem 1.4rem;
+}
+
+.editorial-eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+}
+
+.dispatch-lede h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 2.85rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  margin: 0.35rem 0 0;
+  color: var(--foreground);
+}
+
+.dispatch-dek {
+  max-width: 34ch;
+  font-size: 0.92rem;
+  margin-top: 0.65rem;
+}
+
+.dispatch-dek strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.city-picker-stack {
+  align-self: flex-start;
+}
+
+/* —— Spreads —— */
+.reading-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+  gap: 1px;
+  background: var(--border);
+  margin-bottom: 2.5rem;
+}
+
+.reading-spread > * {
+  background: var(--card);
+}
+
+.spread-header {
+  grid-column: 1 / -1;
+  margin-bottom: -1.5rem;
+}
+
+.spread-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+}
+
+.spread-header p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.dispatch-pollutants {
+  margin-bottom: 2.5rem;
+}
+
+.dispatch-pollutants .spread-header {
+  margin-bottom: 1rem;
+}
+
+.analysis-spread,
+.dwell-spread,
+.community-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  margin-bottom: 2.5rem;
+  align-items: start;
+}
+
+/* —— AQI & weather editorial pass —— */
+.editorial-shell .aqi-card {
+  border-radius: 0;
+  min-height: 17rem;
+  background: #243832;
+  padding: 1.35rem 1.5rem;
+}
+
+.editorial-shell .aqi-card::after {
+  display: none;
+}
+
+.editorial-shell .weather-card {
+  border-radius: 0;
+  border: 0;
+  min-height: 17rem;
+}
+
+.editorial-shell .metrics-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+}
+
+.editorial-shell .metric-card {
+  border-radius: 0;
+  border: 0;
+  background: var(--card);
+  padding: 1rem 1.1rem;
+}
+
+.editorial-shell .panel {
+  border-radius: 0;
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 1.35rem 1.45rem;
+  scroll-margin-top: 7.5rem;
+}
+
+.editorial-shell .panel-heading h2,
+.editorial-shell .assistant-heading h2 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.editorial-shell .assistant-panel {
+  border-radius: 0;
+}
+
+.editorial-shell .theme-toggle {
+  border-radius: 2px;
+}
+
+/* —— Daily timeline —— */
+.daily-timeline {
+  margin-top: 1.1rem;
+}
+
+.timeline-rail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.timeline-node {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 0.55rem 0.45rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: var(--text-secondary);
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.timeline-node:hover {
+  border-color: color-mix(in srgb, var(--accent-readable) 45%, var(--border));
+}
+
+.timeline-node.is-active {
+  border-color: var(--accent-readable);
+  background: color-mix(in srgb, var(--secondary) 65%, var(--card));
+  color: var(--foreground);
+}
+
+.timeline-node-time {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.timeline-node-bar {
+  width: 100%;
+  height: 3px;
+  background: var(--border);
+}
+
+.timeline-node.tone-clear .timeline-node-bar {
+  background: #6a9f7f;
+}
+
+.timeline-node.tone-caution .timeline-node-bar {
+  background: #b8974a;
+}
+
+.timeline-node.tone-limit .timeline-node-bar {
+  background: #a86a52;
+}
+
+.timeline-node-label {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.timeline-node-aqi {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+
+.timeline-detail {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem 1rem;
+  padding: 1rem 0 0.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.timeline-detail-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  color: var(--accent-readable);
+}
+
+.timeline-detail-body h3 {
+  margin: 0.25rem 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.timeline-detail-body p {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.timeline-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+}
+
+.timeline-alt,
+.timeline-why {
+  font-size: 0.8rem;
+}
+
+.timeline-empty {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 0.75rem 0 0;
+}
+
+/* —— Lifestyle comparison —— */
+.lifestyle-compare {
+  margin: 1.25rem 0 1rem;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.lifestyle-compare-intro {
+  margin: 0 0 1rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  max-width: 48ch;
+}
+
+.lifestyle-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.lifestyle-column {
+  padding: 0.85rem 0.9rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+}
+
+.lifestyle-column-label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.lifestyle-column strong {
+  display: block;
+  margin: 0.35rem 0 0.65rem;
+  font-size: 0.9rem;
+}
+
+.lifestyle-meter {
+  height: 6px;
+  background: var(--border);
+  margin-bottom: 0.5rem;
+}
+
+.lifestyle-meter-fill {
+  display: block;
+  height: 100%;
+  transition: width 0.35s ease;
+}
+
+.lifestyle-meter-fill--current {
+  background: #8a6d52;
+}
+
+.lifestyle-meter-fill--alt {
+  background: var(--accent-readable);
+}
+
+.lifestyle-stat {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.lifestyle-stat b {
+  font-size: 1.05rem;
+  color: var(--foreground);
+}
+
+.lifestyle-delta {
+  margin: 0.85rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* —— Mobile —— */
+@media (min-width: 900px) {
+  .masthead-edition {
+    display: block;
+  }
+  .masthead-profile {
+    display: inline-flex;
+  }
+  .masthead-track {
+    display: flex;
+  }
+}
+
+@media (max-width: 899px) {
+  .chapter-nav--horizontal {
+    display: none;
+  }
+  .masthead-menu {
+    display: grid;
+    place-items: center;
+  }
+  .masthead-row {
+    grid-template-columns: auto 1fr auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .dispatch-hero {
+    grid-template-columns: 1fr;
+  }
+  .dispatch-skyline {
+    min-height: 8.5rem;
+    grid-row: auto;
+  }
+  .reading-spread,
+  .analysis-spread,
+  .dwell-spread,
+  .community-spread {
+    grid-template-columns: 1fr;
+  }
+  .editorial-shell .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lifestyle-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.editorial-drawer .drawer-brand {
+  display: inline-flex;
+  margin-bottom: 0.5rem;
+  padding: 0 0.5rem;
+}
+
+.theme-dark .site-masthead,
+.theme-dark .chapter-nav {
+  background: #101c22;
+  border-color: #2a3d45;
+}
+
+.theme-dark .chapter-nav-link:hover {
+  background: #162830;
+}
+
+.theme-dark .dispatch-hero,
+.theme-dark .reading-spread > *,
+.theme-dark .metric-card,
+.theme-dark .panel,
+.theme-dark .lifestyle-column {
+  background: #132832;
+}
+
+.theme-dark .dispatch-hero {
+  border-color: #2a3d45;
+}
+
+.theme-dark .timeline-node {
+  background: #0f1c24;
+  border-color: #2a3d45;
+}

@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect } from 'react'
-import { X } from 'lucide-react'
-import { SidebarBrand, SidebarNav } from '@/components/layout/sidebar'
+import { X, Wind } from 'lucide-react'
+import { ChapterNav } from '@/components/layout/chapter-nav'
 
 type MobileNavProps = {
   open: boolean
@@ -26,7 +26,7 @@ export function MobileNav({ open, activeNav, onNavigate, onClose }: MobileNavPro
   return (
     <div className="mobile-overlay" onClick={onClose}>
       <aside
-        className="mobile-drawer"
+        className="mobile-drawer editorial-drawer"
         role="dialog"
         aria-modal="true"
         aria-label="Navigation"
@@ -40,13 +40,20 @@ export function MobileNav({ open, activeNav, onNavigate, onClose }: MobileNavPro
         >
           <X size={20} />
         </button>
-        <SidebarBrand />
-        <SidebarNav
+        <a className="masthead-brand drawer-brand" href="#overview" onClick={onClose}>
+          <Wind size={22} strokeWidth={1.6} aria-hidden="true" />
+          <span>
+            AirWise
+            <em> field notes</em>
+          </span>
+        </a>
+        <ChapterNav
           activeNav={activeNav}
           onNavigate={(label) => {
             onNavigate(label)
             onClose()
           }}
+          variant="vertical"
         />
       </aside>
     </div>

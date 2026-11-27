@@ -1,7 +1,7 @@
 import { vi } from 'vitest'
 
 const rateLimitState = vi.hoisted(() => ({
-  limiter: { limit: vi.fn<[], Promise<{ success: boolean }>>() },
+  limiter: { limit: vi.fn<() => Promise<{ success: boolean }>>() },
 }))
 
 vi.mock('@upstash/redis', () => ({

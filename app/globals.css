@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
+@import './editorial-design.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -25,23 +26,24 @@
 
 :root {
   color-scheme: light;
-  --background: #f7f8f6;
-  --foreground: #202c27;
-  --card: #fff;
-  --card-foreground: #202c27;
-  --primary: #247c56;
-  --primary-foreground: #fff;
-  --secondary: #edf4ef;
-  --muted: #f0f3f1;
-  --muted-foreground: #4a5851;
-  --text-secondary: #3f4a44;
-  --text-tertiary: #4d5c54;
-  --accent-readable: #1a5f40;
-  --border: #e8ede9;
-  --input: #e8ede9;
-  --ring: #9dcdb0;
-  --radius: 0.8rem;
-  font-family: Arial, Helvetica, sans-serif;
+  --background: #f4f1ea;
+  --foreground: #1a2420;
+  --card: #faf8f4;
+  --card-foreground: #1a2420;
+  --primary: #2d5c45;
+  --primary-foreground: #faf8f4;
+  --secondary: #e8e4da;
+  --muted: #ebe7de;
+  --muted-foreground: #4a554f;
+  --text-secondary: #2f3834;
+  --text-tertiary: #4a5450;
+  --accent-readable: #245a42;
+  --border: #d9d4c8;
+  --input: #d9d4c8;
+  --ring: #8fad9a;
+  --radius: 0.25rem;
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
 }
 * {
   box-sizing: border-box;
@@ -68,9 +70,13 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 14px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+}
+.font-body {
+  font-family: var(--font-body);
 }
 .app-shell {
   min-height: 100vh;
@@ -786,10 +792,10 @@ body {
 }
 .weather-stats span {
   display: block;
-  color: var(--text-tertiary);
-  font-size: 7px;
-  letter-spacing: 0.6px;
-  font-weight: 700;
+  color: var(--text-secondary);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  font-weight: 600;
   margin-bottom: 6px;
 }
 .weather-stats b {
@@ -1151,7 +1157,7 @@ body {
 .sim-controls label {
   display: flex;
   justify-content: space-between;
-  color: #69776e;
+  color: var(--text-secondary);
   font-size: 0.75rem;
   margin: 0 0 9px;
 }
@@ -1808,7 +1814,7 @@ body {
 .commute-planner-headline {
   font-size: 0.75rem;
   line-height: 1.55;
-  color: #6a7a70;
+  color: var(--text-secondary);
   margin: 0 0 8px;
 }
 .commute-planner-headline b {
