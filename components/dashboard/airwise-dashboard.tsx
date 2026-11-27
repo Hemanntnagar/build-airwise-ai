@@ -45,10 +45,7 @@ export function AirWiseDashboard() {
     error: routineError,
     refresh: refreshRoutine,
   } = useDailyRoutine(selectedCity, reading, profile, profile.onboardingCompleted)
-  const planItems = useMemo(
-    () => routine?.items ?? [],
-    [routine?.items],
-  )
+  const planItems = useMemo(() => routine?.items ?? [], [routine?.items])
 
   function resetSession() {
     setSelectedCity(CITIES[0])

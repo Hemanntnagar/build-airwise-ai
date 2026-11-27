@@ -67,14 +67,7 @@ export const hourlyForecastPointSchema = z.object({
 export const pollutantLevelSchema = z.enum(['low', 'moderate', 'high', 'very_high', 'unavailable'])
 
 export const pollutantSnapshotSchema = z.object({
-  key: z.enum([
-    'pm25',
-    'pm10',
-    'ozone',
-    'nitrogenDioxide',
-    'carbonMonoxide',
-    'sulphurDioxide',
-  ]),
+  key: z.enum(['pm25', 'pm10', 'ozone', 'nitrogenDioxide', 'carbonMonoxide', 'sulphurDioxide']),
   label: z.string(),
   value: z.number().finite().nullable(),
   unit: z.string(),
@@ -115,9 +108,7 @@ export function parseAirReading(payload: unknown): ValidatedAirReading {
 
 export function cityFromGeocodingResult(result: GeocodingResult): City {
   const region =
-    [result.admin1, result.country].filter(Boolean).join(', ') ||
-    result.country_code ||
-    'Unknown'
+    [result.admin1, result.country].filter(Boolean).join(', ') || result.country_code || 'Unknown'
   return {
     name: result.name,
     region,

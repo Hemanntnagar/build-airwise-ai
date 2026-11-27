@@ -23,7 +23,10 @@ export function sanitizeAssistantModelAnswer(text: string, aqi: number | null): 
   }
   answer = answer.replace(MEDICAL_CLAIM_PATTERN, 'general guidance')
   if (answer.length > 900) answer = `${answer.slice(0, 897)}…`
-  return answer || 'I could not prepare a safe answer right now. Check your local air-quality advisories.'
+  return (
+    answer ||
+    'I could not prepare a safe answer right now. Check your local air-quality advisories.'
+  )
 }
 
 /** Plain text safe for React text nodes (no HTML). */

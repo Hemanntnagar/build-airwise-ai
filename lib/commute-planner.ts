@@ -46,10 +46,7 @@ const COST_BY_MODE: Record<TransportMode, CostBand> = {
 
 const ACTIVE_MODES: TransportMode[] = ['walk', 'cycle']
 
-function buildAlternative(
-  input: GreenCommutePlanInput,
-  mode: TransportMode,
-): CommuteAlternative {
+function buildAlternative(input: GreenCommutePlanInput, mode: TransportMode): CommuteAlternative {
   const emissions = calculateEmissions({
     distanceKm: input.distanceKm,
     tripsPerWeek: input.tripsPerWeek,
@@ -123,7 +120,10 @@ export function planGreenCommute(input: GreenCommutePlanInput): GreenCommutePlan
   const safetyFirst = isSeverePollution(input.aqi)
   const current = buildAlternative(input, input.currentMode)
   const allModes = TRANSPORT_MODES.map((mode) => buildAlternative(input, mode))
-  const affordableAlternatives = rankAlternatives(allModes, safetyFirst, input.currentMode).slice(0, 3)
+  const affordableAlternatives = rankAlternatives(allModes, safetyFirst, input.currentMode).slice(
+    0,
+    3,
+  )
 
   const comparisonChart = [current, ...affordableAlternatives].map((item) => ({
     label: item.label,
@@ -134,7 +134,7 @@ export function planGreenCommute(input: GreenCommutePlanInput): GreenCommutePlan
   const top = affordableAlternatives[0]
   const headline = safetyFirst
     ? 'Safety-first commute options for unhealthy air'
-  : 'Lower-emission commute options'
+    : 'Lower-emission commute options'
   const headlineExplanation = safetyFirst
     ? top
       ? `Severe pollution rules prioritize lower illustrative exposure (${top.label}) before CO₂ savings. ${top.safetyCaution ?? 'Follow local official alerts for immediate decisions.'}`

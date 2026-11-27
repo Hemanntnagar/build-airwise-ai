@@ -17,8 +17,7 @@ type TopbarProps = {
 export function Topbar({ activeNav, language, isDemo, onLanguageChange, onOpenNav }: TopbarProps) {
   const { theme, toggleTheme } = useTheme()
   const darkMode = theme === 'dark'
-  const { mode, profile, firebaseEnabled, authBusy, signIn, signOut, openOnboarding } =
-    useSession()
+  const { mode, profile, firebaseEnabled, authBusy, signIn, signOut, openOnboarding } = useSession()
   const avatarInitial = (profile.displayName || 'G').slice(0, 1).toUpperCase()
 
   return (

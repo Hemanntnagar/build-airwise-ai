@@ -5,11 +5,7 @@ import { applyRoutineSafetyRules } from '@/lib/routine/safety'
 
 const ICON_BY_SLOT = ['sunrise', 'activity', 'house', 'moon'] as const
 
-function explanationForItem(
-  context: EnvironmentalContext,
-  slot: string,
-  priority: string,
-): string {
+function explanationForItem(context: EnvironmentalContext, slot: string, priority: string): string {
   const aqiPart =
     context.aqi === null
       ? 'without a current AQI reading'
@@ -29,9 +25,10 @@ export function createRuleBasedDailyRoutine(context: EnvironmentalContext): Dail
     detail: item.detail,
     explanation: item.explanation || explanationForItem(context, item.time, item.priority),
     icon: ICON_BY_SLOT[index] ?? 'wind',
-    priority: item.priority === 'High' || item.priority === 'Medium' || item.priority === 'Low'
-      ? item.priority
-      : ('Medium' as const),
+    priority:
+      item.priority === 'High' || item.priority === 'Medium' || item.priority === 'Low'
+        ? item.priority
+        : ('Medium' as const),
     cost: item.cost,
     affordableAlternative: item.affordableAlternative,
   }))

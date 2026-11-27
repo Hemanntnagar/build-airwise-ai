@@ -63,7 +63,10 @@ describe('loadLiveAirReading', () => {
   })
 
   it('fails gracefully when upstream responses are invalid', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ unexpected: true }))))
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify({ unexpected: true }))),
+    )
 
     const result = await loadLiveAirReading(CITIES[0])
     expect(result.ok).toBe(false)

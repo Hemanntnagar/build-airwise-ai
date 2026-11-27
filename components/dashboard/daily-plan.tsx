@@ -1,6 +1,15 @@
 'use client'
 
-import { Activity, House, Moon, RefreshCw, Sparkles, Sunrise, Wind, type LucideIcon } from 'lucide-react'
+import {
+  Activity,
+  House,
+  Moon,
+  RefreshCw,
+  Sparkles,
+  Sunrise,
+  Wind,
+  type LucideIcon,
+} from 'lucide-react'
 import { Panel } from '@/components/ui/panel'
 import { Notice } from '@/components/ui/notice'
 import type { DailyRoutineItem } from '@/lib/routine/schemas'

@@ -26,8 +26,9 @@ export function FamilyProtection({ aqi, status, profile }: FamilyProtectionProps
       createFamilyExposureSummary(aqi, {
         outdoorMinutesTypical: outdoorMinutes,
         activityLevel: profile.activityLevel,
-        householdFocus: familyFocus.filter((item): item is LifestyleProfile['householdFocus'][number] =>
-          FAMILY_OPTIONS.includes(item as (typeof FAMILY_OPTIONS)[number]),
+        householdFocus: familyFocus.filter(
+          (item): item is LifestyleProfile['householdFocus'][number] =>
+            FAMILY_OPTIONS.includes(item as (typeof FAMILY_OPTIONS)[number]),
         ),
       }),
     [aqi, outdoorMinutes, profile.activityLevel, familyFocus],
@@ -35,9 +36,8 @@ export function FamilyProtection({ aqi, status, profile }: FamilyProtectionProps
 
   function pushProfile(nextFocus: string[], nextOutdoorMinutes: number) {
     updateProfile({
-      householdFocus: nextFocus.filter(
-        (item): item is LifestyleProfile['householdFocus'][number] =>
-          FAMILY_OPTIONS.includes(item as (typeof FAMILY_OPTIONS)[number]),
+      householdFocus: nextFocus.filter((item): item is LifestyleProfile['householdFocus'][number] =>
+        FAMILY_OPTIONS.includes(item as (typeof FAMILY_OPTIONS)[number]),
       ),
       outdoorMinutesTypical: nextOutdoorMinutes,
     })
@@ -112,8 +112,8 @@ export function FamilyProtection({ aqi, status, profile }: FamilyProtectionProps
         }}
       />
       <p className="family-disclaimer">
-        Duration and index are planning inputs only, not a dose or health-risk estimate. Follow local
-        alerts and professional advice.
+        Duration and index are planning inputs only, not a dose or health-risk estimate. Follow
+        local alerts and professional advice.
       </p>
     </Panel>
   )

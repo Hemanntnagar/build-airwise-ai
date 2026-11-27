@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { clampAqi, clampNonNegativeFinite, clampOccupancy, clampOutdoorMinutes } from '@/lib/calculations/sanitize'
+import {
+  clampAqi,
+  clampNonNegativeFinite,
+  clampOccupancy,
+  clampOutdoorMinutes,
+} from '@/lib/calculations/sanitize'
 
 describe('calculation sanitizers', () => {
   it('clamps non-finite and negative numbers', () => {

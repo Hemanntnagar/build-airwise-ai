@@ -52,7 +52,12 @@ export function OnboardingWizard() {
   }
 
   return (
-    <div className="onboarding-overlay" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
+    <div
+      className="onboarding-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="onboarding-title"
+    >
       <input id="onboarding-step" type="hidden" value={step} readOnly aria-hidden="true" />
       <div className="onboarding-card" data-step={step}>
         {step === 'welcome' ? (

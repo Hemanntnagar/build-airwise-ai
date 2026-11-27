@@ -14,7 +14,12 @@ const POLLUTANT_DEFINITIONS: PollutantDefinition[] = [
   { key: 'pm10', label: 'PM10', unit: 'µg/m³', thresholds: [20, 50, 100] },
   { key: 'nitrogenDioxide', label: 'Nitrogen dioxide', unit: 'µg/m³', thresholds: [25, 50, 100] },
   { key: 'ozone', label: 'Ozone', unit: 'µg/m³', thresholds: [60, 100, 160] },
-  { key: 'carbonMonoxide', label: 'Carbon monoxide', unit: 'µg/m³', thresholds: [4400, 9400, 15400] },
+  {
+    key: 'carbonMonoxide',
+    label: 'Carbon monoxide',
+    unit: 'µg/m³',
+    thresholds: [4400, 9400, 15400],
+  },
   { key: 'sulphurDioxide', label: 'Sulphur dioxide', unit: 'µg/m³', thresholds: [20, 40, 80] },
 ]
 
@@ -29,7 +34,9 @@ export function classifyPollutantLevel(
   return 'very_high'
 }
 
-export function buildPollutantSnapshots(reading: Pick<AirReading, PollutantSnapshot['key']>): PollutantSnapshot[] {
+export function buildPollutantSnapshots(
+  reading: Pick<AirReading, PollutantSnapshot['key']>,
+): PollutantSnapshot[] {
   return POLLUTANT_DEFINITIONS.map((definition) => {
     const value = reading[definition.key]
     return {

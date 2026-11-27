@@ -44,8 +44,7 @@ export function IndoorAir({ reading, profile, onExplore }: IndoorAirProps) {
         </span>
         <p>
           Indoor air isn&apos;t measured here. Guidance adapts to today&apos;s outdoor reading and
-          your profile — ventilation advice:{' '}
-          <b>{guidance.ventilation.replaceAll('_', ' ')}</b>.
+          your profile — ventilation advice: <b>{guidance.ventilation.replaceAll('_', ' ')}</b>.
         </p>
       </div>
       <ul className="check-list">

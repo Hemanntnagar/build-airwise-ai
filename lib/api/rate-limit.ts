@@ -1,7 +1,11 @@
 import { Ratelimit } from '@upstash/ratelimit'
 import { Redis } from '@upstash/redis'
 
-export function createAirWiseRateLimiter(prefix: string, requests: number, window: `${number} m` | `${number} s`) {
+export function createAirWiseRateLimiter(
+  prefix: string,
+  requests: number,
+  window: `${number} m` | `${number} s`,
+) {
   const redisUrl = process.env.KV_REST_API_URL
   const redisToken = process.env.KV_REST_API_TOKEN
   if (!redisUrl || !redisToken) return null

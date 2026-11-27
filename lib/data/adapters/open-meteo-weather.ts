@@ -1,9 +1,6 @@
 import { OPEN_METEO_WEATHER_BASE } from '@/lib/data/constants'
 import { fetchJson } from '@/lib/data/fetch-json'
-import {
-  openMeteoWeatherResponseSchema,
-  type OpenMeteoWeatherResponse,
-} from '@/lib/data/schemas'
+import { openMeteoWeatherResponseSchema, type OpenMeteoWeatherResponse } from '@/lib/data/schemas'
 
 export function buildWeatherUrl(latitude: number, longitude: number): string {
   const params = new URLSearchParams({

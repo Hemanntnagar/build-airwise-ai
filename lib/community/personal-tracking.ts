@@ -75,11 +75,12 @@ export function recordPersonalSustainabilityAction(challengeId: string): {
   return { accepted: true, duplicate: false, dayKey }
 }
 
-export function removePersonalSustainabilityAction(challengeId: string, dayKey = communityDayKey()): void {
+export function removePersonalSustainabilityAction(
+  challengeId: string,
+  dayKey = communityDayKey(),
+): void {
   const log = loadLog()
-  log.entries = log.entries.filter(
-    (e) => !(e.challengeId === challengeId && e.dayKey === dayKey),
-  )
+  log.entries = log.entries.filter((e) => !(e.challengeId === challengeId && e.dayKey === dayKey))
   saveLog(log)
 }
 

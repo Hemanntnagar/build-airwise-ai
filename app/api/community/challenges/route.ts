@@ -4,7 +4,10 @@ import { enforceRateLimit } from '@/lib/api/enforce-rate-limit'
 import { createAirWiseRateLimiter } from '@/lib/api/rate-limit'
 import { communityDayKey } from '@/lib/community/day-key'
 import { isKnownChallengeId } from '@/lib/community/challenges'
-import { readCommunityTotals, recordAnonymousCommunityCompletion } from '@/lib/community/server-store'
+import {
+  readCommunityTotals,
+  recordAnonymousCommunityCompletion,
+} from '@/lib/community/server-store'
 
 const rateLimiter = createAirWiseRateLimiter('airwise:community', 30, '1 m')
 
@@ -19,7 +22,8 @@ export async function GET() {
   return NextResponse.json({
     dayKey,
     totals,
-    privacy: 'Counts are anonymous aggregates. No names, locations, or participant tokens are stored.',
+    privacy:
+      'Counts are anonymous aggregates. No names, locations, or participant tokens are stored.',
   })
 }
 
@@ -44,7 +48,8 @@ export async function POST(request: NextRequest) {
   }
 
   const parsed = postSchema.safeParse(body)
-  if (!parsed.success) return NextResponse.json({ error: 'Invalid challenge submission' }, { status: 400 })
+  if (!parsed.success)
+    return NextResponse.json({ error: 'Invalid challenge submission' }, { status: 400 })
 
   const { challengeId, participantToken } = parsed.data
   if (!isKnownChallengeId(challengeId)) {

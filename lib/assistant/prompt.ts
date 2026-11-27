@@ -1,4 +1,7 @@
-import { buildValidatedSafetyGrounding, type AssistantGroundingInput } from '@/lib/assistant/grounding'
+import {
+  buildValidatedSafetyGrounding,
+  type AssistantGroundingInput,
+} from '@/lib/assistant/grounding'
 
 const LANGUAGE_NAMES = { en: 'English', hi: 'Hindi', hinglish: 'Hinglish' } as const
 

@@ -62,6 +62,8 @@ export function composeLiveAirReading(input: {
   })
 }
 
-export function readingHasLiveMeasurements(reading: Pick<ValidatedAirReading, 'aqi' | 'pm25'>): boolean {
+export function readingHasLiveMeasurements(
+  reading: Pick<ValidatedAirReading, 'aqi' | 'pm25'>,
+): boolean {
   return reading.aqi !== null || reading.pm25 !== null
 }

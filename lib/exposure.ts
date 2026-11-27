@@ -71,9 +71,7 @@ export function calculateOutdoorExposure(input: OutdoorExposureInput): OutdoorEx
   else if (index >= 35) band = 'moderate'
 
   const aqiText =
-    input.aqi === null
-      ? 'without a current AQI reading'
-      : `at US AQI ${clampAqi(input.aqi)}`
+    input.aqi === null ? 'without a current AQI reading' : `at US AQI ${clampAqi(input.aqi)}`
   const explanation = `Illustrative index ${index} for ${minutes} planned outdoor minutes ${aqiText}, ${input.activityLevel} activity, and household focus settings. Not a personal dose or medical risk score.`
 
   return { index, band, explanation }

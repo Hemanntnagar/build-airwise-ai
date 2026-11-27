@@ -9,10 +9,7 @@ import {
   type Auth,
 } from 'firebase/auth'
 import { doc, getFirestore, setDoc, type Firestore } from 'firebase/firestore'
-import {
-  lifestyleProfileSchema,
-  type LifestyleProfile,
-} from '@/lib/profile/schemas'
+import { lifestyleProfileSchema, type LifestyleProfile } from '@/lib/profile/schemas'
 
 export type FirebaseClients = {
   app: FirebaseApp

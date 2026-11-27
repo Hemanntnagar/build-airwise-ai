@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { buildEnvironmentalContext, formatEnvironmentalContextForPrompt } from '@/lib/routine/context'
+import {
+  buildEnvironmentalContext,
+  formatEnvironmentalContextForPrompt,
+} from '@/lib/routine/context'
 import { CITIES } from '@/lib/cities'
 import { createDemoReading } from '@/data/demo-air-quality'
 import { createDefaultLifestyleProfile } from '@/lib/profile/schemas'

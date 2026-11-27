@@ -35,8 +35,9 @@ function formatValue(value: number | null, digits: number) {
 }
 
 export function PollutantGrid({ reading }: { reading: AirReading }) {
-  const snapshots = reading.pollutants.filter((item): item is typeof item & { key: PrimaryPollutantKey } =>
-    PRIMARY_POLLUTANT_KEYS.includes(item.key as PrimaryPollutantKey),
+  const snapshots = reading.pollutants.filter(
+    (item): item is typeof item & { key: PrimaryPollutantKey } =>
+      PRIMARY_POLLUTANT_KEYS.includes(item.key as PrimaryPollutantKey),
   )
 
   return (

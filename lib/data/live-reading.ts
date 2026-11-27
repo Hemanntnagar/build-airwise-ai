@@ -1,17 +1,12 @@
 import { fetchOpenMeteoAirQuality } from '@/lib/data/adapters/open-meteo-air'
 import { fetchOpenMeteoWeather } from '@/lib/data/adapters/open-meteo-weather'
-import {
-  buildReadingCacheKey,
-  getCachedReading,
-  setCachedReading,
-} from '@/lib/data/cache'
+import { buildReadingCacheKey, getCachedReading, setCachedReading } from '@/lib/data/cache'
 import { composeLiveAirReading, readingHasLiveMeasurements } from '@/lib/data/compose-reading'
 import type { ValidatedAirReading } from '@/lib/data/schemas'
 import type { City } from '@/lib/types'
 
 export type LiveReadingResult =
-  | { ok: true; reading: ValidatedAirReading; cacheHit: boolean }
-  | { ok: false; reason: string }
+  { ok: true; reading: ValidatedAirReading; cacheHit: boolean } | { ok: false; reason: string }
 
 export async function loadLiveAirReading(city: City): Promise<LiveReadingResult> {
   const cacheKey = buildReadingCacheKey(city.latitude, city.longitude)

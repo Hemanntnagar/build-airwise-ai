@@ -44,12 +44,15 @@ export function createIndoorAirGuidance(input: IndoorAirGuidanceInput): IndoorAi
     },
     {
       title: 'Use kitchen exhaust while cooking',
-      detail: 'Run a vent or open exhaust when frying or using a gas stove; smoke adds particulates indoors.',
+      detail:
+        'Run a vent or open exhaust when frying or using a gas stove; smoke adds particulates indoors.',
       explanation: 'Cooking is a common indoor PM source independent of outdoor AQI.',
       cost: 'No cost',
     },
     {
-      title: input.hasIndoorPurifier ? 'Run your purifier on high during peaks' : 'Keep dust and smoke down',
+      title: input.hasIndoorPurifier
+        ? 'Run your purifier on high during peaks'
+        : 'Keep dust and smoke down',
       detail: input.hasIndoorPurifier
         ? 'Use the highest practical fan speed while outdoor AQI is elevated, then step down later.'
         : 'Damp-wipe surfaces, avoid indoor smoke, and skip ozone-generating “air cleaners.”',
@@ -70,7 +73,9 @@ export function createIndoorAirGuidance(input: IndoorAirGuidanceInput): IndoorAi
   }
 
   const pmText =
-    input.pm25 === null ? 'PM2.5 unavailable' : `PM2.5 about ${input.pm25.toFixed(1)} µg/m³ outdoors`
+    input.pm25 === null
+      ? 'PM2.5 unavailable'
+      : `PM2.5 about ${input.pm25.toFixed(1)} µg/m³ outdoors`
   const safetyNote = severe
     ? `Unhealthy outdoor air (${pmText}). Indoor tips support comfort; follow local public-health alerts for health decisions.`
     : `Outdoor ${pmText}. These steps are educational, not a medical or indoor measurement.`

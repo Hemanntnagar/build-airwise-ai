@@ -80,7 +80,8 @@ export function SidebarFooter() {
   const { mode, profile, user, openOnboarding } = useSession()
   const initial = (profile.displayName || user?.displayName || 'Guest').slice(0, 1).toUpperCase()
   const title = profile.displayName || user?.displayName || 'Guest explorer'
-  const subtitle = mode === 'authenticated' ? 'Signed in · Synced profile' : 'Guest mode · Local profile'
+  const subtitle =
+    mode === 'authenticated' ? 'Signed in · Synced profile' : 'Guest mode · Local profile'
 
   return (
     <div className="side-bottom">

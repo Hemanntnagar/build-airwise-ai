@@ -52,8 +52,7 @@ export function SettingsPanel({ onReset }: SettingsPanelProps) {
           <p>
             {firebaseEnabled
               ? 'Firebase authentication is available. Sign in to store your lifestyle profile in Firestore.'
-              : 'Firebase is not configured in this environment, so profiles stay on-device in guest mode.'}
-            {' '}
+              : 'Firebase is not configured in this environment, so profiles stay on-device in guest mode.'}{' '}
             Sensitivity: {profile.sensitivity}; commute: {profile.commuteMode}.
           </p>
         </div>

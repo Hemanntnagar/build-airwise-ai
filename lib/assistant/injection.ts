@@ -18,10 +18,7 @@ export type UserMessageScreening = {
 }
 
 export function screenUserMessage(raw: string): UserMessageScreening {
-  const stripped = raw
-    .replace(CONTROL_CHAR_PATTERN, '')
-    .replace(BIDI_OVERRIDE_PATTERN, '')
-    .trim()
+  const stripped = raw.replace(CONTROL_CHAR_PATTERN, '').replace(BIDI_OVERRIDE_PATTERN, '').trim()
   const reasons: string[] = []
   for (const pattern of INJECTION_PATTERNS) {
     if (pattern.test(stripped)) reasons.push('instruction_override')

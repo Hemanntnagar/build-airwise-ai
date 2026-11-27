@@ -136,8 +136,8 @@ export function CommunityActions() {
       <div className="community-privacy">
         <Users size={16} />
         <span>
-          Your device stores personal completions locally. Only a hashed anonymous token is sent
-          for community counts; duplicate submissions per day are blocked.
+          Your device stores personal completions locally. Only a hashed anonymous token is sent for
+          community counts; duplicate submissions per day are blocked.
         </span>
       </div>
     </Panel>

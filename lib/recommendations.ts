@@ -35,7 +35,9 @@ export function createRecommendations(
       icon: 'activity',
       priority: severe ? 'High' : 'Low',
       cost: 'No cost',
-      affordableAlternative: severe ? 'Indoor body-weight or light yoga (no equipment)' : 'Park route away from arterial roads',
+      affordableAlternative: severe
+        ? 'Indoor body-weight or light yoga (no equipment)'
+        : 'Park route away from arterial roads',
       explanation: severe
         ? 'Safety rules override sustainability: elevated AQI makes outdoor exertion a higher priority to avoid.'
         : 'Midday traffic can raise local exposure even when regional AQI is moderate.',

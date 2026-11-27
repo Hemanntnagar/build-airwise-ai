@@ -32,8 +32,7 @@ export function findNearestPresetCity(latitude: number, longitude: number): City
   let bestDistance = Number.POSITIVE_INFINITY
 
   for (const city of CITIES) {
-    const distance =
-      (latitude - city.latitude) ** 2 + (longitude - city.longitude) ** 2
+    const distance = (latitude - city.latitude) ** 2 + (longitude - city.longitude) ** 2
     if (distance < bestDistance) {
       bestDistance = distance
       nearest = city

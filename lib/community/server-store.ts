@@ -47,7 +47,9 @@ export async function recordAnonymousCommunityCompletion(input: {
   return { accepted: true, duplicate: false, totals }
 }
 
-export async function readCommunityTotals(dayKey = communityDayKey()): Promise<Record<string, number> | null> {
+export async function readCommunityTotals(
+  dayKey = communityDayKey(),
+): Promise<Record<string, number> | null> {
   const redis = getRedis()
   if (!redis) return null
   const totals: Record<string, number> = {}

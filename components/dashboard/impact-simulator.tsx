@@ -156,8 +156,18 @@ export function ImpactSimulator({ aqi }: ImpactSimulatorProps) {
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={chartData} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
             <CartesianGrid stroke="#edf0ef" vertical={false} />
-            <XAxis dataKey="name" tick={{ fill: '#969e9c', fontSize: 10 }} axisLine={false} tickLine={false} />
-            <YAxis yAxisId="left" tick={{ fill: '#969e9c', fontSize: 10 }} axisLine={false} tickLine={false} />
+            <XAxis
+              dataKey="name"
+              tick={{ fill: '#969e9c', fontSize: 10 }}
+              axisLine={false}
+              tickLine={false}
+            />
+            <YAxis
+              yAxisId="left"
+              tick={{ fill: '#969e9c', fontSize: 10 }}
+              axisLine={false}
+              tickLine={false}
+            />
             <YAxis
               yAxisId="right"
               orientation="right"
@@ -173,8 +183,20 @@ export function ImpactSimulator({ aqi }: ImpactSimulatorProps) {
               ]}
             />
             <Legend wrapperStyle={{ fontSize: 11 }} />
-            <Bar yAxisId="left" dataKey="emissions" name="Emissions" fill="#46a375" radius={[4, 4, 0, 0]} />
-            <Bar yAxisId="right" dataKey="exposure" name="Exposure" fill="#7ab8d4" radius={[4, 4, 0, 0]} />
+            <Bar
+              yAxisId="left"
+              dataKey="emissions"
+              name="Emissions"
+              fill="#46a375"
+              radius={[4, 4, 0, 0]}
+            />
+            <Bar
+              yAxisId="right"
+              dataKey="exposure"
+              name="Exposure"
+              fill="#7ab8d4"
+              radius={[4, 4, 0, 0]}
+            />
           </BarChart>
         </ResponsiveContainer>
       </div>
@@ -182,8 +204,8 @@ export function ImpactSimulator({ aqi }: ImpactSimulatorProps) {
       <ul className="affordable-alt-list">
         {commutePlan.affordableAlternatives.map((alt) => (
           <li key={alt.mode}>
-            <b>{alt.label}</b> · {alt.costBand} · {alt.weeklyEmissionsKg.toFixed(2)} kg/week · exposure{' '}
-            {alt.weeklyExposureIndex}
+            <b>{alt.label}</b> · {alt.costBand} · {alt.weeklyEmissionsKg.toFixed(2)} kg/week ·
+            exposure {alt.weeklyExposureIndex}
             <p>{alt.explanation}</p>
             {alt.safetyCaution ? <p className="alt-safety">{alt.safetyCaution}</p> : null}
           </li>
@@ -193,9 +215,7 @@ export function ImpactSimulator({ aqi }: ImpactSimulatorProps) {
       <div className="impact-result">
         <div>
           <span>
-            {weeklySavings >= 0
-              ? 'What-if weekly CO₂e savings'
-              : 'What-if weekly CO₂e increase'}
+            {weeklySavings >= 0 ? 'What-if weekly CO₂e savings' : 'What-if weekly CO₂e increase'}
           </span>
           <b>
             {Math.abs(weeklySavings).toFixed(2)} <small>kg</small>
@@ -225,13 +245,13 @@ export function ImpactSimulator({ aqi }: ImpactSimulatorProps) {
         </div>
       </div>
       <p className="impact-caveat">
-        Planning estimate only. Simplified reference factors in kg CO₂e/passenger-km; actual vehicle,
-        fuel, occupancy and grid mix vary.{' '}
+        Planning estimate only. Simplified reference factors in kg CO₂e/passenger-km; actual
+        vehicle, fuel, occupancy and grid mix vary.{' '}
         <a href={EMISSION_FACTOR_REFERENCE} target="_blank" rel="noreferrer">
           Factor methodology reference
         </a>
-        . Route-level pollution exposure is not modeled; follow local air-quality alerts first — severe
-        AQI always overrides sustainability suggestions in this panel.
+        . Route-level pollution exposure is not modeled; follow local air-quality alerts first —
+        severe AQI always overrides sustainability suggestions in this panel.
       </p>
     </Panel>
   )

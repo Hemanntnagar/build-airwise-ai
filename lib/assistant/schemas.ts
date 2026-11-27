@@ -15,5 +15,8 @@ export const assistantRequestSchema = z.object({
   language: z.enum(['en', 'hi', 'hinglish']).default('en'),
   sensitivity: z.enum(SENSITIVITY_LEVELS).optional(),
   hasIndoorPurifier: z.boolean().optional(),
-  householdFocus: z.array(z.enum(HOUSEHOLD_FOCUS_OPTIONS)).max(HOUSEHOLD_FOCUS_OPTIONS.length).optional(),
+  householdFocus: z
+    .array(z.enum(HOUSEHOLD_FOCUS_OPTIONS))
+    .max(HOUSEHOLD_FOCUS_OPTIONS.length)
+    .optional(),
 })

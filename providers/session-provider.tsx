@@ -15,11 +15,7 @@ import {
   mergeLifestyleProfile,
   type LifestyleProfile,
 } from '@/lib/profile/schemas'
-import {
-  clearGuestProfile,
-  loadGuestProfile,
-  saveGuestProfile,
-} from '@/lib/profile/storage'
+import { clearGuestProfile, loadGuestProfile, saveGuestProfile } from '@/lib/profile/storage'
 import type { AuthUser, SessionMode } from '@/lib/auth/types'
 import {
   getFirebaseClients,

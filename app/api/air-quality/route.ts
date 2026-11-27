@@ -1,11 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { loadLiveAirReading } from '@/lib/data/live-reading'
-import {
-  coordinatesMatchCity,
-  findPresetCityByName,
-  isValidCoordinate,
-} from '@/lib/data/location'
+import { coordinatesMatchCity, findPresetCityByName, isValidCoordinate } from '@/lib/data/location'
 import { enforceRateLimit } from '@/lib/api/enforce-rate-limit'
 import { createAirWiseRateLimiter } from '@/lib/api/rate-limit'
 import { citySchema } from '@/lib/data/schemas'
@@ -76,19 +72,22 @@ export async function GET(request: NextRequest) {
 
   const result = await loadLiveAirReading(resolvedCity)
   if (!result.ok) {
-    return NextResponse.json({ error: 'Air quality data is temporarily unavailable' }, { status: 503 })
+    return NextResponse.json(
+      { error: 'Air quality data is temporarily unavailable' },
+      { status: 503 },
+    )
   }
 
   return NextResponse.json(
-  {
-    ...result.reading,
-    cacheHit: result.cacheHit,
-  },
-  {
-    headers: {
-      'Cache-Control': 'no-store',
-      'X-Airwise-Cache': result.cacheHit ? 'hit' : 'miss',
+    {
+      ...result.reading,
+      cacheHit: result.cacheHit,
     },
-  },
+    {
+      headers: {
+        'Cache-Control': 'no-store',
+        'X-Airwise-Cache': result.cacheHit ? 'hit' : 'miss',
+      },
+    },
   )
 }

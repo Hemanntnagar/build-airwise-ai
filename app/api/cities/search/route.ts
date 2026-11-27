@@ -28,7 +28,11 @@ function dedupeCities(results: City[]): City[] {
 }
 
 export async function GET(request: NextRequest) {
-  const limited = await enforceRateLimit(request, rateLimiter, 'City search is temporarily unavailable')
+  const limited = await enforceRateLimit(
+    request,
+    rateLimiter,
+    'City search is temporarily unavailable',
+  )
   if (limited) return limited
 
   const parsed = querySchema.safeParse({

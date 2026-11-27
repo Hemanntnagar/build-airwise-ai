@@ -9,7 +9,9 @@ test.describe('smoke', () => {
   test('homepage loads dashboard shell', async ({ page, isMobile }) => {
     await page.goto('/')
     await expect(page).toHaveTitle(/AirWise AI/i)
-    await expect(page.getByRole('heading', { level: 1, name: /Breathe a little easier/i })).toBeVisible()
+    await expect(
+      page.getByRole('heading', { level: 1, name: /Breathe a little easier/i }),
+    ).toBeVisible()
     await expect(page.locator('main.main-content')).toBeVisible()
     if (isMobile) {
       await expect(page.getByRole('button', { name: 'Open navigation' })).toBeVisible()

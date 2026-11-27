@@ -43,7 +43,11 @@ export function applyRoutineSafetyRules(
     if (mustElevatePriority && (item.icon === 'sunrise' || item.icon === 'activity')) {
       priority = 'High'
     }
-    if (unhealthyAqi(context.aqi) && item.icon === 'activity' && !/indoor/i.test(`${title} ${detail}`)) {
+    if (
+      unhealthyAqi(context.aqi) &&
+      item.icon === 'activity' &&
+      !/indoor/i.test(`${title} ${detail}`)
+    ) {
       title = 'Move your workout indoors'
       detail =
         'Air is unhealthy for prolonged outdoor exertion. Prefer a lighter indoor session and recheck conditions later.'
@@ -68,7 +72,9 @@ export function applyRoutineSafetyRules(
     )
   }
   if (context.isDemo && !safetyNotes.some((note) => /demo/i.test(note))) {
-    safetyNotes.push('This plan used illustrative demo air readings — verify live conditions before acting.')
+    safetyNotes.push(
+      'This plan used illustrative demo air readings — verify live conditions before acting.',
+    )
   }
 
   return dailyRoutineSchema.parse({
