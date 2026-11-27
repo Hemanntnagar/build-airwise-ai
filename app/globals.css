@@ -1696,6 +1696,18 @@ body {
   font-size: 11px;
   color: #34483c;
 }
+.challenge-community-count {
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--muted-foreground, #64748b);
+}
+
+.community-notice {
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--muted-foreground, #64748b);
+}
+
 .challenge-row p {
   margin: 5px 0 0;
   font-size: 10px;

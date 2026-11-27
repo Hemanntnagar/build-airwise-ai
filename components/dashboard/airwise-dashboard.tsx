@@ -23,6 +23,10 @@ import { CITIES } from '@/lib/cities'
 import { getAqiStatus } from '@/lib/aqi'
 import { useDailyRoutine } from '@/hooks/use-daily-routine'
 import type { AssistantLanguage } from '@/lib/types'
+import {
+  clearAnonymousParticipantId,
+  clearPersonalSustainabilityLog,
+} from '@/lib/community/personal-tracking'
 import { useSession } from '@/providers/session-provider'
 
 export function AirWiseDashboard() {
@@ -51,6 +55,8 @@ export function AirWiseDashboard() {
     setLanguage('en')
     setActiveNav('Overview')
     setMobileNavOpen(false)
+    clearPersonalSustainabilityLog()
+    clearAnonymousParticipantId()
     resetUserSession()
     setSessionKey((current) => current + 1)
   }
@@ -144,6 +150,7 @@ export function AirWiseDashboard() {
             reading={reading}
             language={language}
             statusLabel={status.label}
+            profile={profile}
           />
 
           <DashboardFooter isDemo={reading.isDemo} />
