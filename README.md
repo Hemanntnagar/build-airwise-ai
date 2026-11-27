@@ -69,7 +69,7 @@ All JSON APIs use Zod validation, body size limits, and optional IP-based rate l
 
 ## Security headers
 
-Configured in [`next.config.mjs`](next.config.mjs): HSTS, `X-Content-Type-Options`, referrer policy, permissions policy, and **Content-Security-Policy-Report-Only** (tighten to enforce after monitoring).
+Configured in [`next.config.mjs`](next.config.mjs): HSTS, `X-Content-Type-Options`, referrer policy, permissions policy, and **Content-Security-Policy** (enforced; `unsafe-inline` / `unsafe-eval` remain for Next.js and theme bootstrap).
 
 ## Deploy on Vercel
 
@@ -89,7 +89,7 @@ Configured in [`next.config.mjs`](next.config.mjs): HSTS, `X-Content-Type-Option
 
 - Air quality is **indicative**, not medical advice; users should follow official alerts.
 - Community totals require KV; without it, personal tracking still works device-locally.
-- CSP is **report-only** until violations are reviewed.
+- CSP is enforced with pragmatic script/style exceptions; tighten `script-src` when moving theme init off inline scripts.
 - Firebase and Gemini features degrade gracefully when not configured.
 - `images.unoptimized: true` avoids image optimizer coupling; uses static icons only.
 - Playwright + axe (light and dark) enforce **zero** `color-contrast` violations on the main dashboard (Recharts SVG internals excluded).  
