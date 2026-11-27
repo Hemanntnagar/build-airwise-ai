@@ -59,13 +59,13 @@ export function TrendPanel({ city, reading }: TrendPanelProps) {
               dataKey="time"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: '#969e9c', fontSize: 11 }}
+              tick={{ fill: '#4d5c54', fontSize: 11 }}
               interval={3}
             />
             <YAxis
               axisLine={false}
               tickLine={false}
-              tick={{ fill: '#969e9c', fontSize: 11 }}
+              tick={{ fill: '#4d5c54', fontSize: 11 }}
               domain={[0, 'dataMax + 30']}
             />
             <Tooltip

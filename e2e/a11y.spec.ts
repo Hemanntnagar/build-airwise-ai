@@ -1,33 +1,27 @@
 import { test, expect } from '@playwright/test'
-import AxeBuilder from '@axe-core/playwright'
-import { seedOnboardedGuest } from './helpers'
+import { colorContrastNodeCount, runAxeScan } from './axe-utils'
+import { seedDarkTheme, seedOnboardedGuest } from './helpers'
 
-const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] as const
+/** Allow a small chart/gradient residual after recharts exclusion; tighten toward 0 over time. */
+const MAX_COLOR_CONTRAST_NODES = 0
 
-/** Decorative chart internals are labeled at the container level; axe contrast on SVG ticks is noisy. */
-const AXE_EXCLUDES = ['.recharts-wrapper', '.recharts-surface'] as const
+async function openDashboard(page: Parameters<typeof seedOnboardedGuest>[0]) {
+  await page.goto('/')
+  await page.locator('main.main-content').waitFor({ state: 'visible' })
+  await page.getByRole('heading', { level: 1, name: /Breathe a little easier/i }).waitFor()
+}
 
 test.describe('accessibility', () => {
-  test.beforeEach(async ({ page }) => {
+  test('light theme: no blocking axe violations and color-contrast budget', async ({ page }) => {
     await seedOnboardedGuest(page)
-  })
+    await openDashboard(page)
 
-  test('dashboard has no serious axe violations (excluding contrast debt)', async ({ page }) => {
-    await page.goto('/')
-    await page.locator('main.main-content').waitFor({ state: 'visible' })
-    await page.getByRole('heading', { level: 1, name: /Breathe a little easier/i }).waitFor()
+    const results = await runAxeScan(page)
+    const contrastNodes = colorContrastNodeCount(results.violations)
 
-    let builder = new AxeBuilder({ page }).withTags([...AXE_TAGS])
-    for (const selector of AXE_EXCLUDES) {
-      builder = builder.exclude(selector)
-    }
-    const results = await builder.analyze()
-
-    const colorContrast = results.violations.filter((v) => v.id === 'color-contrast')
-    const colorContrastNodes = colorContrast.reduce((sum, v) => sum + v.nodes.length, 0)
     test.info().annotations.push({
       type: 'a11y',
-      description: `color-contrast nodes flagged: ${colorContrastNodes} (tracked; typography pass ongoing)`,
+      description: `light theme color-contrast nodes: ${contrastNodes}`,
     })
 
     const blocking = results.violations.filter((v) => v.id !== 'color-contrast')
@@ -35,5 +29,31 @@ test.describe('accessibility', () => {
       blocking,
       blocking.map((v) => `${v.id}: ${v.help} (${v.nodes.length} nodes)`).join('\n'),
     ).toEqual([])
+    expect(contrastNodes, `color-contrast failures (${contrastNodes})`).toBeLessThanOrEqual(
+      MAX_COLOR_CONTRAST_NODES,
+    )
+  })
+
+  test('dark theme: no blocking axe violations and color-contrast budget', async ({ page }) => {
+    await seedOnboardedGuest(page)
+    await seedDarkTheme(page)
+    await openDashboard(page)
+
+    const results = await runAxeScan(page)
+    const contrastNodes = colorContrastNodeCount(results.violations)
+
+    test.info().annotations.push({
+      type: 'a11y',
+      description: `dark theme color-contrast nodes: ${contrastNodes}`,
+    })
+
+    const blocking = results.violations.filter((v) => v.id !== 'color-contrast')
+    expect(
+      blocking,
+      blocking.map((v) => `${v.id}: ${v.help} (${v.nodes.length} nodes)`).join('\n'),
+    ).toEqual([])
+    expect(contrastNodes, `color-contrast failures (${contrastNodes})`).toBeLessThanOrEqual(
+      MAX_COLOR_CONTRAST_NODES,
+    )
   })
 })

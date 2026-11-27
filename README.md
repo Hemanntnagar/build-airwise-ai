@@ -82,8 +82,8 @@ Configured in [`next.config.mjs`](next.config.mjs): HSTS, `X-Content-Type-Option
 
 - **Unit**: calculations, sanitization, injection screening, routines, pollutants
 - **Integration**: `loadLiveAirReading` with mocked `fetch`
-- **E2E**: critical path render + skip link
-- **a11y**: axe WCAG 2.x A/AA on the main dashboard (with onboarding dismissed via test seed)
+- **E2E**: critical path render + skip link  
+- **a11y**: axe WCAG 2.x A/AA on the main dashboard in **light and dark** themes (onboarding dismissed via test seed; chart SVG excluded)
 
 ## Limitations (known)
 
@@ -92,8 +92,7 @@ Configured in [`next.config.mjs`](next.config.mjs): HSTS, `X-Content-Type-Option
 - CSP is **report-only** until violations are reviewed.
 - Firebase and Gemini features degrade gracefully when not configured.
 - `images.unoptimized: true` avoids image optimizer coupling; uses static icons only.
-- **WCAG color contrast**: axe still flags many mint/gray UI tokens after the typography pass (`0.75rem` minimum microcopy); Playwright gates on non–color-contrast rules. Baseline before fixes was **134** contrast nodes on desktop (axe 4.14).
-- **`pnpm format:check`**: the repo has wide Prettier drift (~88 files); CI enforces format — run `pnpm format` before merging.
+- Playwright + axe (light and dark) enforce **zero** `color-contrast` violations on the main dashboard (Recharts SVG internals excluded).  
 
 ## License
 

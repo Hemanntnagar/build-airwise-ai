@@ -158,20 +158,20 @@ export function ImpactSimulator({ aqi }: ImpactSimulatorProps) {
             <CartesianGrid stroke="#edf0ef" vertical={false} />
             <XAxis
               dataKey="name"
-              tick={{ fill: '#969e9c', fontSize: 10 }}
+              tick={{ fill: '#4d5c54', fontSize: 10 }}
               axisLine={false}
               tickLine={false}
             />
             <YAxis
               yAxisId="left"
-              tick={{ fill: '#969e9c', fontSize: 10 }}
+              tick={{ fill: '#4d5c54', fontSize: 10 }}
               axisLine={false}
               tickLine={false}
             />
             <YAxis
               yAxisId="right"
               orientation="right"
-              tick={{ fill: '#969e9c', fontSize: 10 }}
+              tick={{ fill: '#4d5c54', fontSize: 10 }}
               axisLine={false}
               tickLine={false}
             />
