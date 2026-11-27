@@ -24,7 +24,6 @@ const NAV_ICONS: Record<NavLabel, LucideIcon> = {
   'Indoor Air': House,
   'Green Commute': CarFront,
   'Family Protection': ShieldCheck,
-  'Impact Simulator': Leaf,
   Community: Cloud,
   'AI Assistant': Bot,
   Settings: CircleHelp,

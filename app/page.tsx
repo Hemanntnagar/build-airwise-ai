@@ -1,5 +1,5 @@
-import { AirWiseDashboard } from '@/components/dashboard/airwise-dashboard'
+import { LandingPage } from '@/components/marketing/landing-page'
 
 export default function Page() {
-  return <AirWiseDashboard />
+  return <LandingPage />
 }

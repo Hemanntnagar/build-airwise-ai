@@ -6,7 +6,7 @@ import { seedDarkTheme, seedOnboardedGuest } from './helpers'
 const MAX_COLOR_CONTRAST_NODES = 0
 
 async function openDashboard(page: Parameters<typeof seedOnboardedGuest>[0]) {
-  await page.goto('/')
+  await page.goto('/dashboard')
   await page.locator('main.main-content').waitFor({ state: 'visible' })
   await page.getByRole('heading', { level: 1, name: /Breathe a little easier/i }).waitFor()
 }

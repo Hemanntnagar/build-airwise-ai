@@ -57,7 +57,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className={`${fontDisplay.variable} ${fontBody.variable}`}>
       <body className="antialiased font-body">
-        <a className="skip-link" href="#overview">
+        <a className="skip-link" href="#main">
           Skip to main content
         </a>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

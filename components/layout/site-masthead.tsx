@@ -1,10 +1,12 @@
 'use client'
 
+import Link from 'next/link'
 import { ChevronDown, LogIn, LogOut, Menu, Moon, Sun, Wind } from 'lucide-react'
 import { DemoBadge } from '@/components/ui/demo-badge'
 import { ChapterNav } from '@/components/layout/chapter-nav'
 import { useTheme } from '@/hooks/use-theme'
 import type { AssistantLanguage } from '@/lib/types'
+import type { NavLabel } from '@/lib/navigation'
 import { useSession } from '@/providers/session-provider'
 
 type SiteMastheadProps = {
@@ -12,7 +14,7 @@ type SiteMastheadProps = {
   language: AssistantLanguage
   isDemo: boolean
   onLanguageChange: (language: AssistantLanguage) => void
-  onNavigate: (label: string) => void
+  onNavigate: (label: NavLabel) => void
   onOpenNav: () => void
 }
 
@@ -42,13 +44,16 @@ export function SiteMasthead({
         >
           <Menu size={20} />
         </button>
-        <a className="masthead-brand" href="#overview">
+        <Link className="masthead-brand" href="/">
           <Wind size={22} strokeWidth={1.6} aria-hidden="true" />
           <span>
             AirWise
             <em> field notes</em>
           </span>
-        </a>
+        </Link>
+        <Link className="masthead-dashboard-link" href="/dashboard">
+          Dashboard
+        </Link>
         <p className="masthead-edition" aria-hidden="true">
           Environmental intelligence · {new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}
         </p>
@@ -108,9 +113,20 @@ export function SiteMasthead({
         </div>
       </div>
       <ChapterNav activeNav={activeNav} onNavigate={onNavigate} variant="horizontal" />
-      <div className="masthead-track">
-        <span>Now viewing</span>
+      <div className="masthead-track" aria-live="polite">
+        <span>Workspace</span>
         <b>{activeNav}</b>
+        <div className="masthead-track-links">
+          <Link className="masthead-home-link" href="/">
+            Home
+          </Link>
+          <Link className="masthead-home-link" href="/about">
+            About
+          </Link>
+          <Link className="masthead-home-link" href="/privacy">
+            Privacy
+          </Link>
+        </div>
       </div>
     </header>
   )

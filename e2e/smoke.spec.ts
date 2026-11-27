@@ -6,9 +6,18 @@ test.describe('smoke', () => {
     await seedOnboardedGuest(page)
   })
 
-  test('homepage loads dashboard shell', async ({ page, isMobile }) => {
+  test('homepage loads marketing shell', async ({ page }) => {
     await page.goto('/')
     await expect(page).toHaveTitle(/AirWise AI/i)
+    await expect(
+      page.getByRole('heading', { level: 1, name: /Know the air/i }),
+    ).toBeVisible()
+    await expect(page.locator('main#main')).toBeVisible()
+  })
+
+  test('dashboard loads workspace shell', async ({ page, isMobile }) => {
+    await page.goto('/dashboard')
+    await expect(page).toHaveTitle(/Dashboard/i)
     await expect(
       page.getByRole('heading', { level: 1, name: /Breathe a little easier/i }),
     ).toBeVisible()
@@ -26,6 +35,14 @@ test.describe('smoke', () => {
     const skip = page.getByRole('link', { name: 'Skip to main content' })
     await expect(skip).toBeFocused()
     await skip.press('Enter')
-    await expect(page.locator('#overview')).toBeVisible()
+    await expect(page.locator('#main')).toBeVisible()
+  })
+
+  test('dashboard navigation switches views without full-page scroll', async ({ page }) => {
+    await page.goto('/dashboard')
+    await page.getByRole('button', { name: /My Daily Plan/i }).click()
+    await expect(page).toHaveURL(/view=daily-plan/)
+    await expect(page.getByRole('heading', { level: 1, name: /Your daily plan/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /What is in the mix/i })).toHaveCount(0)
   })
 })

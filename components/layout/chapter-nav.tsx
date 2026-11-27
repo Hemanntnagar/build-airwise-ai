@@ -1,11 +1,10 @@
 'use client'
 
-import { scrollToSection } from '@/lib/scroll'
-import { NAV_ITEMS, type NavLabel } from '@/lib/navigation'
+import { DASHBOARD_VIEWS, type NavLabel } from '@/lib/navigation'
 
 type ChapterNavProps = {
   activeNav: string
-  onNavigate: (label: string) => void
+  onNavigate: (label: NavLabel) => void
   variant?: 'horizontal' | 'vertical'
 }
 
@@ -15,20 +14,16 @@ const CHAPTER_NUMBERS: Partial<Record<NavLabel, string>> = {
   'Indoor Air': '03',
   'Green Commute': '04',
   'Family Protection': '05',
-  'Impact Simulator': '06',
-  Community: '07',
-  'AI Assistant': '08',
-  Settings: '09',
+  Community: '06',
+  'AI Assistant': '07',
+  Settings: '08',
 }
 
 export function ChapterNav({ activeNav, onNavigate, variant = 'horizontal' }: ChapterNavProps) {
   return (
-    <nav
-      aria-label="Main navigation"
-      className={`chapter-nav chapter-nav--${variant}`}
-    >
+    <nav aria-label="Main navigation" className={`chapter-nav chapter-nav--${variant}`}>
       <ol className="chapter-nav-list">
-        {NAV_ITEMS.map((item) => {
+        {DASHBOARD_VIEWS.map((item) => {
           const isActive = activeNav === item.label
           const chapter = CHAPTER_NUMBERS[item.label] ?? '·'
           return (
@@ -37,16 +32,12 @@ export function ChapterNav({ activeNav, onNavigate, variant = 'horizontal' }: Ch
                 type="button"
                 className={`chapter-nav-link ${isActive ? 'is-active' : ''}`}
                 aria-current={isActive ? 'page' : undefined}
-                onClick={() => {
-                  onNavigate(item.label)
-                  scrollToSection(item.sectionId)
-                }}
+                onClick={() => onNavigate(item.label)}
               >
                 <span className="chapter-num" aria-hidden="true">
                   {chapter}
                 </span>
                 <span className="chapter-label">{item.label}</span>
-                {item.badge ? <span className="chapter-badge">{item.badge}</span> : null}
               </button>
             </li>
           )

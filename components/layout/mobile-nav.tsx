@@ -1,13 +1,15 @@
 'use client'
 
 import { useEffect } from 'react'
+import Link from 'next/link'
 import { X, Wind } from 'lucide-react'
 import { ChapterNav } from '@/components/layout/chapter-nav'
+import type { NavLabel } from '@/lib/navigation'
 
 type MobileNavProps = {
   open: boolean
   activeNav: string
-  onNavigate: (label: string) => void
+  onNavigate: (label: NavLabel) => void
   onClose: () => void
 }
 
@@ -40,13 +42,13 @@ export function MobileNav({ open, activeNav, onNavigate, onClose }: MobileNavPro
         >
           <X size={20} />
         </button>
-        <a className="masthead-brand drawer-brand" href="#overview" onClick={onClose}>
+        <Link className="masthead-brand drawer-brand" href="/dashboard" onClick={onClose}>
           <Wind size={22} strokeWidth={1.6} aria-hidden="true" />
           <span>
             AirWise
             <em> field notes</em>
           </span>
-        </a>
+        </Link>
         <ChapterNav
           activeNav={activeNav}
           onNavigate={(label) => {

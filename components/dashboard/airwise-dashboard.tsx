@@ -1,12 +1,14 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { AqiCard } from '@/components/dashboard/aqi-card'
 import { CityPicker } from '@/components/dashboard/city-picker'
 import { AssistantPanel } from '@/components/dashboard/assistant-panel'
 import { CommunityActions } from '@/components/dashboard/community-actions'
 import { DailyPlan } from '@/components/dashboard/daily-plan'
 import { DashboardFooter } from '@/components/dashboard/dashboard-footer'
+import { DashboardQuickLinks } from '@/components/dashboard/dashboard-quick-links'
 import { FamilyProtection } from '@/components/dashboard/family-protection'
 import { ImpactSimulator } from '@/components/dashboard/impact-simulator'
 import { IndoorAir } from '@/components/dashboard/indoor-air'
@@ -15,6 +17,7 @@ import { SettingsPanel } from '@/components/dashboard/settings-panel'
 import { TrendPanel } from '@/components/dashboard/trend-panel'
 import { WeatherCard } from '@/components/dashboard/weather-card'
 import { AtmosphericSkyline } from '@/components/editorial/atmospheric-skyline'
+import { DashboardSideRail } from '@/components/layout/dashboard-side-rail'
 import { MobileNav } from '@/components/layout/mobile-nav'
 import { SiteMasthead } from '@/components/layout/site-masthead'
 import { Notice } from '@/components/ui/notice'
@@ -27,11 +30,19 @@ import {
   clearAnonymousParticipantId,
   clearPersonalSustainabilityLog,
 } from '@/lib/community/personal-tracking'
+import {
+  isDashboardView,
+  labelForView,
+  viewForLabel,
+  type DashboardView,
+  type NavLabel,
+} from '@/lib/navigation'
 import { useSession } from '@/providers/session-provider'
 
 export function AirWiseDashboard() {
+  const router = useRouter()
+  const searchParams = useSearchParams()
   const [selectedCity, setSelectedCity] = useState(CITIES[0])
-  const [activeNav, setActiveNav] = useState('Overview')
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [language, setLanguage] = useState<AssistantLanguage>('en')
   const [sessionKey, setSessionKey] = useState(0)
@@ -47,10 +58,30 @@ export function AirWiseDashboard() {
   } = useDailyRoutine(selectedCity, reading, profile, profile.onboardingCompleted)
   const planItems = useMemo(() => routine?.items ?? [], [routine?.items])
 
+  const viewParam = searchParams.get('view')
+  const activeView: DashboardView = isDashboardView(viewParam) ? viewParam : 'overview'
+  const activeNav = labelForView(activeView)
+
+  const navigate = useCallback(
+    (label: NavLabel) => {
+      const view = viewForLabel(label)
+      const query = view === 'overview' ? '' : `?view=${view}`
+      router.replace(`/dashboard${query}`, { scroll: false })
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    },
+    [router],
+  )
+
+  useEffect(() => {
+    if (viewParam && !isDashboardView(viewParam)) {
+      router.replace('/dashboard', { scroll: false })
+    }
+  }, [viewParam, router])
+
   function resetSession() {
     setSelectedCity(CITIES[0])
     setLanguage('en')
-    setActiveNav('Overview')
+    navigate('Overview')
     setMobileNavOpen(false)
     clearPersonalSustainabilityLog()
     clearAnonymousParticipantId()
@@ -58,25 +89,64 @@ export function AirWiseDashboard() {
     setSessionKey((current) => current + 1)
   }
 
+  const viewIntro: Record<DashboardView, { title: string; dek: string }> = {
+    overview: {
+      title: 'Breathe a little easier.',
+      dek: `Air over ${selectedCity.name} reads as ${status.label.toLowerCase()}. Here is how to move through the day with that in mind.`,
+    },
+    'daily-plan': {
+      title: 'Your daily plan',
+      dek: 'Hourly context and personalized actions based on your profile and today’s index.',
+    },
+    'indoor-air': {
+      title: 'Indoor air',
+      dek: 'Ventilation and filtering guidance when outdoor readings influence indoor comfort.',
+    },
+    simulator: {
+      title: 'Green commute',
+      dek: 'Compare trip modes and estimate emissions you can avoid each week.',
+    },
+    'family-protection': {
+      title: 'Family protection',
+      dek: 'Outdoor time limits tuned for sensitivity and household members.',
+    },
+    community: {
+      title: 'Community',
+      dek: 'Challenges and shared actions to keep air health visible in your circle.',
+    },
+    assistant: {
+      title: 'AI assistant',
+      dek: 'Grounded answers about air quality, routines, and lower-emission choices.',
+    },
+    settings: {
+      title: 'Settings',
+      dek: 'Session, privacy, and data preferences for this browser.',
+    },
+  }
+
+  const intro = viewIntro[activeView]
+
   return (
-    <div className="app-shell editorial-shell">
+    <div className="app-shell editorial-shell dashboard-with-rail">
       <SiteMasthead
         activeNav={activeNav}
         language={language}
         isDemo={reading.isDemo}
         onLanguageChange={setLanguage}
-        onNavigate={setActiveNav}
+        onNavigate={navigate}
         onOpenNav={() => setMobileNavOpen(true)}
       />
       <MobileNav
         open={mobileNavOpen}
         activeNav={activeNav}
-        onNavigate={setActiveNav}
+        onNavigate={navigate}
         onClose={() => setMobileNavOpen(false)}
       />
-      <main className="main-content" id="overview">
+      <div className="dashboard-frame">
+        <DashboardSideRail activeNav={activeNav} onNavigate={navigate} />
+        <main className="main-content" id="overview">
         <div className="dashboard-content editorial-canvas">
-          <section className="dispatch-hero" aria-label="Today’s briefing">
+          <section className="dispatch-hero dashboard-view-hero" aria-label="Today’s briefing">
             <AtmosphericSkyline
               status={status}
               cityName={selectedCity.name}
@@ -86,14 +156,10 @@ export function AirWiseDashboard() {
             <div className="dispatch-hero-body">
               <div className="dispatch-lede">
                 <p className="eyebrow editorial-eyebrow">
-                  Field dispatch <span className="eyebrow-separator">/</span> {selectedCity.region}
+                  {activeNav} <span className="eyebrow-separator">/</span> {selectedCity.region}
                 </p>
-                <h1>Breathe a little easier.</h1>
-                <p className="welcome-copy dispatch-dek">
-                  Air over {selectedCity.name} reads as{' '}
-                  <strong>{status.label.toLowerCase()}</strong>. Here is how to move through the
-                  day with that in mind.
-                </p>
+                <h1>{intro.title}</h1>
+                <p className="welcome-copy dispatch-dek">{intro.dek}</p>
               </div>
               <CityPicker selectedCity={selectedCity} onSelectCity={setSelectedCity} />
             </div>
@@ -104,71 +170,99 @@ export function AirWiseDashboard() {
             <Notice>Showing a recent cached live reading for this location.</Notice>
           ) : null}
 
-          <section className="reading-spread" aria-label="Current air quality summary">
-            <AqiCard
-              city={selectedCity}
-              reading={reading}
-              status={status}
-              loading={loading}
-              onRefresh={refresh}
-            />
-            <WeatherCard city={selectedCity} reading={reading} />
-          </section>
+          {activeView === 'overview' ? (
+            <>
+              <section className="reading-spread" aria-label="Current air quality summary">
+                <AqiCard
+                  city={selectedCity}
+                  reading={reading}
+                  status={status}
+                  loading={loading}
+                  onRefresh={refresh}
+                />
+                <WeatherCard city={selectedCity} reading={reading} />
+              </section>
+              <section className="dispatch-pollutants" aria-labelledby="pollutant-heading">
+                <header className="spread-header">
+                  <h2 id="pollutant-heading">What is in the mix</h2>
+                  <p>Primary pollutants shaping today&apos;s index — values follow the live adapter.</p>
+                </header>
+                <PollutantGrid reading={reading} />
+              </section>
+              <TrendPanel city={selectedCity} reading={reading} />
+              <DashboardQuickLinks onNavigate={navigate} />
+            </>
+          ) : null}
 
-          <section className="dispatch-pollutants" aria-labelledby="pollutant-heading">
-            <header className="spread-header">
-              <h2 id="pollutant-heading">What is in the mix</h2>
-              <p>Primary pollutants shaping today&apos;s index — values follow the live adapter.</p>
-            </header>
-            <PollutantGrid reading={reading} />
-          </section>
+          {activeView === 'daily-plan' ? (
+            <section className="view-single-column">
+              <DailyPlan
+                summary={routine?.summary ?? 'Personalized tips appear after onboarding.'}
+                items={planItems}
+                hourly={reading.hourly}
+                source={routine?.source ?? 'rules'}
+                loading={routineLoading}
+                error={routineError}
+                onRefresh={() => void refreshRoutine()}
+              />
+              <TrendPanel city={selectedCity} reading={reading} />
+            </section>
+          ) : null}
 
-          <section className="analysis-spread">
-            <TrendPanel city={selectedCity} reading={reading} />
-            <DailyPlan
-              summary={routine?.summary ?? 'Personalized tips appear after onboarding.'}
-              items={planItems}
-              hourly={reading.hourly}
-              source={routine?.source ?? 'rules'}
-              loading={routineLoading}
-              error={routineError}
-              onRefresh={() => void refreshRoutine()}
-            />
-          </section>
+          {activeView === 'indoor-air' ? (
+            <section className="view-single-column">
+              <IndoorAir
+                reading={reading}
+                profile={profile}
+                onExplore={() => navigate('Indoor Air')}
+              />
+            </section>
+          ) : null}
 
-          <section className="dwell-spread" key={`lower-${sessionKey}`}>
-            <IndoorAir
-              reading={reading}
-              profile={profile}
-              onExplore={() => setActiveNav('Indoor Air')}
-            />
-            <ImpactSimulator aqi={reading.aqi} />
-          </section>
+          {activeView === 'simulator' ? (
+            <section className="view-single-column">
+              <ImpactSimulator aqi={reading.aqi} />
+            </section>
+          ) : null}
 
-          <section className="community-spread" key={`features-${sessionKey}`}>
-            <FamilyProtection
-              key={`family-${profile.updatedAt ?? 'initial'}`}
-              aqi={reading.aqi}
-              status={status}
-              profile={profile}
-            />
-            <CommunityActions />
-          </section>
+          {activeView === 'family-protection' ? (
+            <section className="view-single-column" key={`family-${profile.updatedAt ?? 'initial'}`}>
+              <FamilyProtection
+                aqi={reading.aqi}
+                status={status}
+                profile={profile}
+              />
+            </section>
+          ) : null}
 
-          <SettingsPanel onReset={resetSession} />
+          {activeView === 'community' ? (
+            <section className="view-single-column" key={`community-${sessionKey}`}>
+              <CommunityActions />
+            </section>
+          ) : null}
 
-          <AssistantPanel
-            key={`assistant-${sessionKey}`}
-            city={selectedCity}
-            reading={reading}
-            language={language}
-            statusLabel={status.label}
-            profile={profile}
-          />
+          {activeView === 'assistant' ? (
+            <section className="view-single-column" key={`assistant-${sessionKey}`}>
+              <AssistantPanel
+                city={selectedCity}
+                reading={reading}
+                language={language}
+                statusLabel={status.label}
+                profile={profile}
+              />
+            </section>
+          ) : null}
+
+          {activeView === 'settings' ? (
+            <section className="view-single-column">
+              <SettingsPanel onReset={resetSession} />
+            </section>
+          ) : null}
 
           <DashboardFooter isDemo={reading.isDemo} />
         </div>
-      </main>
+        </main>
+      </div>
     </div>
   )
 }

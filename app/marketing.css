@@ -1,0 +1,529 @@
+/* Marketing site — distinct from dashboard editorial canvas */
+
+.marketing-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+}
+
+.marketing-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.marketing-header-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0.9rem clamp(1rem, 4vw, 2rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.marketing-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.marketing-brand em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent-readable);
+}
+
+.marketing-nav {
+  display: none;
+  align-items: center;
+  gap: 1.35rem;
+  font-size: 0.88rem;
+}
+
+.marketing-nav a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.marketing-nav a:hover {
+  color: var(--foreground);
+}
+
+.marketing-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--primary-foreground) !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.marketing-nav-cta:hover {
+  filter: brightness(1.05);
+}
+
+.marketing-shell main {
+  flex: 1;
+}
+
+.marketing-eyebrow {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.marketing-hero {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2rem) 2.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.marketing-hero-copy h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5vw, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  margin: 0.5rem 0 0;
+  font-weight: 600;
+}
+
+.marketing-lead {
+  margin: 1rem 0 0;
+  max-width: 46ch;
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.marketing-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+
+.marketing-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.marketing-button-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.marketing-button-ghost {
+  border-color: var(--border);
+  color: var(--foreground);
+  background: var(--card);
+}
+
+.marketing-hero-metrics {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.marketing-hero-metrics li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.marketing-hero-panel {
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 1.35rem 1.5rem;
+  box-shadow: 0 24px 48px color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+
+.marketing-hero-panel h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.marketing-panel-label {
+  margin: 0.35rem 0 1rem;
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+}
+
+.marketing-panel-chapters {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  font-size: 0.82rem;
+  border-top: 1px solid var(--border);
+}
+
+.marketing-panel-chapters li {
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.marketing-panel-chapters li.is-active {
+  color: var(--accent-readable);
+  font-weight: 600;
+}
+
+.marketing-panel-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 1rem;
+  background: #243832;
+  color: #e8f0ec;
+}
+
+.marketing-preview-aqi {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.marketing-preview-label {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.marketing-trust {
+  border-block: 1px solid var(--border);
+  background: var(--card);
+  padding: 1.15rem clamp(1rem, 4vw, 2rem);
+}
+
+.marketing-trust p {
+  margin: 0 auto 0.5rem;
+  max-width: 72rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.marketing-trust ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 72rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.marketing-section-header {
+  max-width: 40rem;
+  margin-bottom: 2rem;
+}
+
+.marketing-section-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
+  margin: 0.35rem 0 0.5rem;
+  font-weight: 600;
+}
+
+.marketing-section-header p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.marketing-features,
+.marketing-steps,
+.marketing-cities {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2rem);
+}
+
+.marketing-feature-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.marketing-feature-card {
+  background: var(--card);
+  padding: 1.25rem 1.35rem 1.4rem;
+}
+
+.marketing-feature-icon {
+  display: inline-flex;
+  padding: 0.45rem;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--primary) 12%, var(--card));
+  color: var(--accent-readable);
+  margin-bottom: 0.65rem;
+}
+
+.marketing-feature-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.marketing-feature-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.marketing-step-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.5rem;
+}
+
+.marketing-step-list h3 {
+  margin: 0.35rem 0;
+  font-size: 1.05rem;
+}
+
+.marketing-step-list p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.marketing-step-num {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--accent-readable);
+}
+
+.marketing-steps-cta {
+  margin-top: 2rem;
+}
+
+.marketing-city-pills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.marketing-city-pills li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.marketing-city-pills li span {
+  font-weight: 400;
+  color: var(--text-tertiary);
+  font-size: 0.78rem;
+}
+
+.marketing-city-pills li span::before {
+  content: '·';
+  margin: 0 0.25rem;
+}
+
+.marketing-cta-band {
+  margin: 0 auto 3rem;
+  max-width: 72rem;
+  padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem);
+  margin-inline: clamp(1rem, 4vw, 2rem);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  text-align: center;
+}
+
+.marketing-cta-band h2 {
+  font-family: var(--font-display);
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.marketing-cta-band p {
+  margin: 0 0 1.25rem;
+  opacity: 0.92;
+}
+
+.marketing-button-invert {
+  background: var(--card);
+  color: var(--foreground) !important;
+}
+
+.marketing-footer {
+  border-top: 1px solid var(--border);
+  background: var(--card);
+  padding: 2rem clamp(1rem, 4vw, 2rem);
+}
+
+.marketing-footer-grid {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.marketing-footer-brand {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+}
+
+.marketing-footer-brand b {
+  display: block;
+  font-size: 1rem;
+}
+
+.marketing-footer-brand p {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.marketing-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  font-size: 0.88rem;
+}
+
+.marketing-footer-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.marketing-footer-links a:hover {
+  color: var(--foreground);
+}
+
+.marketing-footer-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+}
+
+.marketing-nav-minimal {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.1rem;
+  font-size: 0.86rem;
+}
+
+.marketing-doc {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem) 3rem;
+}
+
+.marketing-doc-header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4vw, 2.5rem);
+  margin: 0.35rem 0 0;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.marketing-doc-lead {
+  margin: 1rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.marketing-doc-section {
+  margin-top: 2.25rem;
+}
+
+.marketing-doc-section h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin: 0 0 0.65rem;
+}
+
+.marketing-doc-section p {
+  margin: 0 0 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.marketing-doc-cta {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+  .marketing-nav {
+    display: flex;
+  }
+
+  .marketing-footer-grid {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: start;
+  }
+
+  .marketing-footer-note {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .marketing-hero {
+    grid-template-columns: 1fr;
+  }
+}
