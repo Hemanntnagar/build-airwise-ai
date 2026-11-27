@@ -149,7 +149,7 @@ export function AssistantPanel({
           placeholder="Ask about your air today…"
           maxLength={500}
         />
-        <Button type="submit" disabled={chatBusy || !chat.trim()} aria-label="Send question">
+        <Button type="submit" disabled={chatBusy || !chat.trim()}>
           <Send data-icon="inline-start" /> Ask AirWise
         </Button>
       </form>

@@ -7,26 +7,20 @@ import { buildAssistantSystemPrompt } from '@/lib/assistant/prompt'
 import { assistantRequestSchema } from '@/lib/assistant/schemas'
 import { createAssistantFallback } from '@/lib/assistant-fallback'
 import { getAqiStatus } from '@/lib/aqi'
-import { createAirWiseRateLimiter, getRequestClientIp } from '@/lib/api/rate-limit'
+import { enforceRateLimit } from '@/lib/api/enforce-rate-limit'
+import { createAirWiseRateLimiter } from '@/lib/api/rate-limit'
 
 const rateLimiter = createAirWiseRateLimiter('airwise:assistant', 10, '1 m')
 
 const answerSchema = z.object({ answer: z.string().min(1).max(900) })
 
 export async function POST(request: NextRequest) {
-  if (!rateLimiter) {
-    return NextResponse.json({ error: 'Assistant is temporarily unavailable' }, { status: 503 })
-  }
-  const clientIp = getRequestClientIp(request)
-  if (!clientIp)
-    return NextResponse.json({ error: 'Unable to verify request source' }, { status: 400 })
-  try {
-    const { success } = await rateLimiter.limit(clientIp)
-    if (!success)
-      return NextResponse.json({ error: 'Too many requests. Try again shortly.' }, { status: 429 })
-  } catch {
-    return NextResponse.json({ error: 'Assistant is temporarily unavailable' }, { status: 503 })
-  }
+  const limited = await enforceRateLimit(
+    request,
+    rateLimiter,
+    'Assistant is temporarily unavailable',
+  )
+  if (limited) return limited
 
   const rawBody = await request.text()
   if (new TextEncoder().encode(rawBody).byteLength > 8192) {

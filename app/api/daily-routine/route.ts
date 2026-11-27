@@ -1,6 +1,7 @@
 import { generateText, Output } from 'ai'
 import { NextRequest, NextResponse } from 'next/server'
-import { createAirWiseRateLimiter, getRequestClientIp } from '@/lib/api/rate-limit'
+import { enforceRateLimit } from '@/lib/api/enforce-rate-limit'
+import { createAirWiseRateLimiter } from '@/lib/api/rate-limit'
 import { formatEnvironmentalContextForPrompt } from '@/lib/routine/context'
 import { createRuleBasedDailyRoutine } from '@/lib/routine/fallback'
 import { applyRoutineSafetyRules } from '@/lib/routine/safety'
@@ -13,20 +14,12 @@ import {
 const rateLimiter = createAirWiseRateLimiter('airwise:daily-routine', 6, '1 m')
 
 export async function POST(request: NextRequest) {
-  const clientIp = getRequestClientIp(request)
-  if (rateLimiter) {
-    if (!clientIp) {
-      return NextResponse.json({ error: 'Unable to verify request source' }, { status: 400 })
-    }
-    try {
-      const { success } = await rateLimiter.limit(clientIp)
-      if (!success) {
-        return NextResponse.json({ error: 'Too many requests. Try again shortly.' }, { status: 429 })
-      }
-    } catch {
-      return NextResponse.json({ error: 'Routine generator is temporarily unavailable' }, { status: 503 })
-    }
-  }
+  const limited = await enforceRateLimit(
+    request,
+    rateLimiter,
+    'Routine generator is temporarily unavailable',
+  )
+  if (limited) return limited
 
   const rawBody = await request.text()
   if (new TextEncoder().encode(rawBody).byteLength > 8192) {

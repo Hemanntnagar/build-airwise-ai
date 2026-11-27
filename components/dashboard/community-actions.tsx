@@ -16,7 +16,9 @@ type CommunityTotals = Record<string, number> | null
 
 export function CommunityActions() {
   const dayKey = communityDayKey()
-  const [completedToday, setCompletedToday] = useState<string[]>([])
+  const [completedToday, setCompletedToday] = useState<string[]>(() =>
+    getPersonalCompletionsForDay(dayKey),
+  )
   const [communityTotals, setCommunityTotals] = useState<CommunityTotals>(null)
   const [busyId, setBusyId] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
@@ -26,7 +28,6 @@ export function CommunityActions() {
   }, [dayKey])
 
   useEffect(() => {
-    refreshLocal()
     void (async () => {
       try {
         const response = await fetch('/api/community/challenges')
@@ -37,7 +38,7 @@ export function CommunityActions() {
         /* guest/offline: personal tracking still works */
       }
     })()
-  }, [refreshLocal])
+  }, [dayKey])
 
   async function toggleChallenge(challengeId: string) {
     const completed = completedToday.includes(challengeId)

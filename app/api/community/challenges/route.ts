@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
-import { createAirWiseRateLimiter, getRequestClientIp } from '@/lib/api/rate-limit'
+import { enforceRateLimit } from '@/lib/api/enforce-rate-limit'
+import { createAirWiseRateLimiter } from '@/lib/api/rate-limit'
 import { communityDayKey } from '@/lib/community/day-key'
 import { isKnownChallengeId } from '@/lib/community/challenges'
 import { readCommunityTotals, recordAnonymousCommunityCompletion } from '@/lib/community/server-store'
@@ -23,16 +24,12 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
-  if (rateLimiter) {
-    const clientIp = getRequestClientIp(request)
-    if (!clientIp) return NextResponse.json({ error: 'Unable to verify request source' }, { status: 400 })
-    try {
-      const { success } = await rateLimiter.limit(clientIp)
-      if (!success) return NextResponse.json({ error: 'Too many requests. Try again shortly.' }, { status: 429 })
-    } catch {
-      return NextResponse.json({ error: 'Community tracking is temporarily unavailable' }, { status: 503 })
-    }
-  }
+  const limited = await enforceRateLimit(
+    request,
+    rateLimiter,
+    'Community tracking is temporarily unavailable',
+  )
+  if (limited) return limited
 
   const rawBody = await request.text()
   if (new TextEncoder().encode(rawBody).byteLength > 2048) {

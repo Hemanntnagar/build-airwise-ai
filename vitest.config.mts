@@ -4,7 +4,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['**/*.test.ts'],
-    exclude: ['node_modules', '.next', 'coverage'],
+    exclude: ['node_modules', '.next', 'coverage', 'e2e/**'],
   },
   resolve: {
     alias: {

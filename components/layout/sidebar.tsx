@@ -64,7 +64,7 @@ export function SidebarNav({ activeNav, onNavigate }: SidebarNavProps) {
 
 export function SidebarBrand() {
   return (
-    <a className="brand" href="#overview" aria-label="AirWise AI home">
+    <a className="brand" href="#overview">
       <span className="brand-mark">
         <Wind size={21} />
       </span>

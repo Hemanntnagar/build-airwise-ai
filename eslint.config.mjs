@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     'coverage/**',
     'next-env.d.ts',
     'pnpm-lock.yaml',
+    'playwright-report/**',
+    'test-results/**',
   ]),
 ])
 

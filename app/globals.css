@@ -33,7 +33,7 @@
   --primary-foreground: #fff;
   --secondary: #edf4ef;
   --muted: #f0f3f1;
-  --muted-foreground: #74817b;
+  --muted-foreground: #55635c;
   --border: #e8ede9;
   --input: #e8ede9;
   --ring: #9dcdb0;
@@ -45,6 +45,21 @@
 }
 html {
   scroll-behavior: smooth;
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 1000;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 0.75rem;
 }
 body {
   margin: 0;
@@ -94,7 +109,7 @@ body {
 .brand small {
   display: block;
   color: #98a39d;
-  font-size: 8px;
+  font-size: 0.75rem;
   letter-spacing: 1.18px;
   font-weight: 700;
   margin-top: 2px;
@@ -564,7 +579,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 8px;
+  font-size: 0.75rem;
   font-weight: 750;
   letter-spacing: 1px;
   color: #bddbc9;
@@ -686,7 +701,7 @@ body {
   justify-content: space-between;
   margin-top: 7px;
   color: #a9c2b4;
-  font-size: 8px;
+  font-size: 0.75rem;
 }
 .aqi-advice {
   display: flex;
@@ -705,7 +720,7 @@ body {
 .aqi-source {
   margin-top: 7px;
   color: #8dac98;
-  font-size: 8px;
+  font-size: 0.75rem;
 }
 .weather-card {
   border: 1px solid #e9eeea;
@@ -725,7 +740,7 @@ body {
   place-items: center;
 }
 .weather-label {
-  font-size: 8px;
+  font-size: 0.75rem;
   font-weight: 750;
   letter-spacing: 0.8px;
   color: #829087;
@@ -782,7 +797,7 @@ body {
   font-weight: 500;
 }
 .weather-footnote {
-  font-size: 8px;
+  font-size: 0.75rem;
   color: #a0a9a3;
   margin: 12px 0 0;
 }
@@ -930,7 +945,7 @@ body {
   border-top: 1px solid #f0f2f0;
   padding-top: 10px;
   color: #99a39d;
-  font-size: 8px;
+  font-size: 0.75rem;
 }
 .footnote-dot {
   width: 5px;
@@ -948,7 +963,7 @@ body {
   align-items: center;
   gap: 5px;
   color: #669578;
-  font-size: 8px;
+  font-size: 0.75rem;
   white-space: nowrap;
 }
 .recommendation-list {
@@ -989,7 +1004,7 @@ body {
   align-items: center;
   gap: 8px;
   color: #8a958e;
-  font-size: 8px;
+  font-size: 0.75rem;
   margin-bottom: 4px;
 }
 .priority {
@@ -1028,7 +1043,7 @@ body {
   padding-top: 9px;
   margin-top: 3px;
   color: #9aa49d;
-  font-size: 8px;
+  font-size: 0.75rem;
 }
 .lower-grid {
   display: grid;
@@ -1148,7 +1163,7 @@ body {
   display: flex;
   justify-content: space-between;
   color: #a1aaa4;
-  font-size: 8px;
+  font-size: 0.75rem;
   margin-top: 4px;
   margin-bottom: 16px;
 }
@@ -1177,7 +1192,7 @@ body {
 .impact-result > div span {
   display: block;
   color: #7d8d80;
-  font-size: 8px;
+  font-size: 0.75rem;
 }
 .impact-result > div b {
   display: block;
@@ -1200,10 +1215,16 @@ body {
   color: #4d9663;
 }
 .impact-caveat {
-  font-size: 8px;
+  font-size: 0.75rem;
   line-height: 1.5;
-  color: #9aa39d;
+  color: var(--muted-foreground);
   margin: 9px 0 0;
+}
+.impact-caveat a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .assistant-panel {
   margin-top: 15px;
@@ -1245,7 +1266,7 @@ body {
   gap: 6px;
   margin-left: auto;
   color: #89948d;
-  font-size: 8px;
+  font-size: 0.75rem;
   white-space: nowrap;
 }
 .assistant-powered span {
@@ -1288,7 +1309,7 @@ body {
   background: #e8f4eb;
 }
 .chat-message > span {
-  font-size: 8px;
+  font-size: 0.75rem;
   font-weight: 700;
   color: #6d9878;
 }
@@ -1342,7 +1363,7 @@ body {
 }
 .assistant-disclaimer {
   color: #a2aaa5;
-  font-size: 8px;
+  font-size: 0.75rem;
   margin: 7px 0 0;
 }
 .dashboard-footer {
@@ -1352,7 +1373,7 @@ body {
   align-items: center;
   padding: 18px 2px 0;
   color: #9aa49d;
-  font-size: 8px;
+  font-size: 0.75rem;
 }
 .dashboard-footer span {
   display: flex;
@@ -1483,7 +1504,7 @@ body {
     display: none;
   }
   .demo-label {
-    font-size: 8px;
+    font-size: 0.75rem;
     padding: 6px 8px;
   }
   .dashboard-content {
@@ -1552,7 +1573,7 @@ body {
     gap: 6px;
   }
   .suggested-prompts button {
-    font-size: 8px;
+    font-size: 0.75rem;
     padding: 7px 9px;
   }
   .chat-form button {
@@ -1815,12 +1836,12 @@ body {
 }
 .indoor-tip-meta {
   display: block;
-  font-size: 8px;
+  font-size: 0.75rem;
   color: #93a098;
   margin-top: 3px;
 }
 .indoor-safety-note {
-  font-size: 8px;
+  font-size: 0.75rem;
   color: #8f9994;
   margin: 0 0 10px;
 }
@@ -1901,7 +1922,9 @@ body {
   font-size: 10px;
 }
 .impact-caveat a {
-  color: #247c56;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
   text-underline-offset: 2px;
 }
 .settings-panel .text-action {

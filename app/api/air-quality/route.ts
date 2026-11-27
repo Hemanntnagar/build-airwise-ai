@@ -6,8 +6,12 @@ import {
   findPresetCityByName,
   isValidCoordinate,
 } from '@/lib/data/location'
+import { enforceRateLimit } from '@/lib/api/enforce-rate-limit'
+import { createAirWiseRateLimiter } from '@/lib/api/rate-limit'
 import { citySchema } from '@/lib/data/schemas'
 import type { City } from '@/lib/types'
+
+const rateLimiter = createAirWiseRateLimiter('airwise:air-quality', 90, '1 m')
 
 const querySchema = z.object({
   lat: z.coerce.number().finite(),
@@ -42,6 +46,13 @@ function resolveRequestedCity(
 }
 
 export async function GET(request: NextRequest) {
+  const limited = await enforceRateLimit(
+    request,
+    rateLimiter,
+    'Air quality data is temporarily unavailable',
+  )
+  if (limited) return limited
+
   const parsed = querySchema.safeParse({
     lat: request.nextUrl.searchParams.get('lat'),
     lon: request.nextUrl.searchParams.get('lon'),
