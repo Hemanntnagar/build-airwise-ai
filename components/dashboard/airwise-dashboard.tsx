@@ -16,7 +16,9 @@ import { PollutantGrid } from '@/components/dashboard/pollutant-grid'
 import { SettingsPanel } from '@/components/dashboard/settings-panel'
 import { TrendPanel } from '@/components/dashboard/trend-panel'
 import { WeatherCard } from '@/components/dashboard/weather-card'
-import Image from 'next/image'
+import { HeroAirOutlook } from '@/components/editorial/hero-air-outlook'
+import { DailyEnvironmentalBriefPanel } from '@/components/editorial/daily-environmental-brief'
+import { PersonalImpactSnapshot } from '@/components/dashboard/personal-impact-snapshot'
 import { DashboardSideRail } from '@/components/layout/dashboard-side-rail'
 import { MobileNav } from '@/components/layout/mobile-nav'
 import { SiteMasthead } from '@/components/layout/site-masthead'
@@ -38,6 +40,7 @@ import {
   type NavLabel,
 } from '@/lib/navigation'
 import { useSession } from '@/providers/session-provider'
+import { useNetworkStatus } from '@/hooks/use-network-status'
 
 export function AirWiseDashboard() {
   const router = useRouter()
@@ -57,6 +60,7 @@ export function AirWiseDashboard() {
     refresh: refreshRoutine,
   } = useDailyRoutine(selectedCity, reading, profile, profile.onboardingCompleted)
   const planItems = useMemo(() => routine?.items ?? [], [routine?.items])
+  const { online } = useNetworkStatus()
 
   const viewParam = searchParams.get('view')
   const activeView: DashboardView = isDashboardView(viewParam) ? viewParam : 'overview'
@@ -132,6 +136,7 @@ export function AirWiseDashboard() {
         activeNav={activeNav}
         language={language}
         isDemo={reading.isDemo}
+        layout="dashboard"
         onLanguageChange={setLanguage}
         onNavigate={navigate}
         onOpenNav={() => setMobileNavOpen(true)}
@@ -147,17 +152,22 @@ export function AirWiseDashboard() {
         <main className="main-content" id="overview">
         <div className="dashboard-content editorial-canvas">
           <section className="dispatch-hero dashboard-view-hero" aria-label="Today’s briefing">
-            <div className="dispatch-hero-viz dispatch-hero-viz-image">
-              <div className="dispatch-hero-viz-image-frame">
-                <Image
-                  src="/dashboard-aqi-hero.png"
-                  alt="Today's air quality with hourly AQI trend"
-                  width={996}
-                  height={526}
-                  className="dispatch-hero-viz-img"
-                  priority
-                />
-              </div>
+            <div className="dispatch-hero-viz">
+              <HeroAirOutlook
+                status={status}
+                cityName={selectedCity.name}
+                region={selectedCity.region}
+                aqi={reading.aqi}
+                hourly={reading.hourly}
+                showReadout={false}
+                sourceLine={
+                  reading.isDemo
+                    ? 'Sample outlook'
+                    : reading.updatedAt
+                      ? `Live via ${reading.source}`
+                      : reading.source
+                }
+              />
             </div>
             <div className="dispatch-hero-body">
               <div className="dispatch-lede">
@@ -171,6 +181,11 @@ export function AirWiseDashboard() {
             </div>
           </section>
 
+          {!online ? (
+            <Notice>
+              You appear offline. Showing the last available values until the connection returns.
+            </Notice>
+          ) : null}
           {liveError ? <Notice>{liveError}</Notice> : null}
           {!usedFallback && cacheHit ? (
             <Notice>Showing a recent cached live reading for this location.</Notice>
@@ -178,6 +193,12 @@ export function AirWiseDashboard() {
 
           {activeView === 'overview' ? (
             <>
+              <DailyEnvironmentalBriefPanel
+                reading={reading}
+                profile={profile}
+                status={status}
+                loading={loading}
+              />
               <section className="reading-spread" aria-label="Current air quality summary">
                 <AqiCard
                   city={selectedCity}
@@ -186,7 +207,7 @@ export function AirWiseDashboard() {
                   loading={loading}
                   onRefresh={refresh}
                 />
-                <WeatherCard city={selectedCity} reading={reading} />
+                <WeatherCard city={selectedCity} reading={reading} loading={loading} />
               </section>
               <section className="dispatch-pollutants" aria-labelledby="pollutant-heading">
                 <header className="spread-header">
@@ -195,7 +216,19 @@ export function AirWiseDashboard() {
                 </header>
                 <PollutantGrid reading={reading} />
               </section>
-              <TrendPanel city={selectedCity} reading={reading} />
+              <div className="analysis-spread">
+                <TrendPanel
+                  city={selectedCity}
+                  reading={reading}
+                  profile={profile}
+                  loading={loading}
+                />
+                <PersonalImpactSnapshot
+                  reading={reading}
+                  profile={profile}
+                  onOpenSimulator={() => navigate('Green Commute')}
+                />
+              </div>
               <DashboardQuickLinks onNavigate={navigate} />
             </>
           ) : null}
@@ -211,7 +244,12 @@ export function AirWiseDashboard() {
                 error={routineError}
                 onRefresh={() => void refreshRoutine()}
               />
-              <TrendPanel city={selectedCity} reading={reading} />
+              <TrendPanel
+                city={selectedCity}
+                reading={reading}
+                profile={profile}
+                loading={routineLoading}
+              />
             </section>
           ) : null}
 

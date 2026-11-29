@@ -7,9 +7,13 @@ import type { AqiStatus, HourlyForecastPoint } from '@/lib/types'
 type HeroAirOutlookProps = {
   status: AqiStatus
   cityName: string
+  region?: string
   aqi: number | null
   hourly: HourlyForecastPoint[]
   className?: string
+  /** When false, the hero chart stands alone without repeating the headline AQI readout. */
+  showReadout?: boolean
+  sourceLine?: string | null
 }
 
 const VIEW_W = 520
@@ -57,9 +61,12 @@ function smoothLinePath(points: { x: number; y: number }[]): string {
 export function HeroAirOutlook({
   status,
   cityName,
+  region,
   aqi,
   hourly,
   className = '',
+  showReadout = true,
+  sourceLine,
 }: HeroAirOutlookProps) {
   const palette = atmosphereForStatus(status)
   const style = atmosphereCssVars(palette) as CSSProperties
@@ -128,12 +135,19 @@ export function HeroAirOutlook({
       <div className="hero-air-outlook-header">
         <div className="hero-air-outlook-place">
           <span className="hero-air-outlook-eyebrow">Today&apos;s air</span>
-          <span className="hero-air-outlook-city">{cityName}</span>
+          <span className="hero-air-outlook-city">
+            {cityName}
+            {region ? <span className="hero-air-outlook-region"> · {region}</span> : null}
+          </span>
         </div>
-        <div className="hero-air-outlook-readout">
-          <span className="hero-air-outlook-aqi">{aqi ?? '—'}</span>
-          <span className="hero-air-outlook-status">{status.label}</span>
-        </div>
+        {showReadout ? (
+          <div className="hero-air-outlook-readout">
+            <span className="hero-air-outlook-aqi">{aqi ?? '—'}</span>
+            <span className="hero-air-outlook-status">{status.label}</span>
+          </div>
+        ) : (
+          <p className="hero-air-outlook-chart-only">Hourly outlook — see live index below</p>
+        )}
       </div>
 
       <svg
@@ -230,6 +244,7 @@ export function HeroAirOutlook({
         <span className="hero-air-outlook-dot" aria-hidden="true" />
         {outlookLabel}
         {chart.series.length > 0 ? ' · US AQI forecast' : ''}
+        {sourceLine ? ` · ${sourceLine}` : ''}
       </p>
     </div>
   )

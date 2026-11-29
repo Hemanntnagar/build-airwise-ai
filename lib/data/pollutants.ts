@@ -67,3 +67,35 @@ export function pollutantLevelTone(level: PollutantLevel): string {
 export const PRIMARY_POLLUTANT_KEYS = ['pm25', 'pm10', 'nitrogenDioxide', 'ozone'] as const
 
 export type PrimaryPollutantKey = (typeof PRIMARY_POLLUTANT_KEYS)[number]
+
+export type PollutantReferenceScale = {
+  key: PrimaryPollutantKey
+  label: string
+  unit: string
+  thresholds: [number, number, number]
+  referenceLabel: string
+}
+
+const PRIMARY_DEFINITIONS = POLLUTANT_DEFINITIONS.filter((def) =>
+  PRIMARY_POLLUTANT_KEYS.includes(def.key as PrimaryPollutantKey),
+)
+
+/** WHO-inspired reference bands for primary pollutants shown in the UI. */
+export const POLLUTANT_REFERENCE_SCALES: PollutantReferenceScale[] = PRIMARY_DEFINITIONS.map(
+  (def) => ({
+    key: def.key as PrimaryPollutantKey,
+    label: def.label,
+    unit: def.unit,
+    thresholds: def.thresholds,
+    referenceLabel: 'WHO-inspired daily bands (illustrative)',
+  }),
+)
+
+export function pollutantScalePosition(
+  value: number | null,
+  thresholds: [number, number, number],
+): number | null {
+  if (value === null || !Number.isFinite(value)) return null
+  const ceiling = thresholds[2] * 1.35
+  return Math.min(100, Math.max(4, (value / ceiling) * 100))
+}

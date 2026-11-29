@@ -32,6 +32,11 @@
   margin: 0 auto;
 }
 
+.site-masthead--dashboard .masthead-row {
+  padding: 0.55rem clamp(1rem, 4vw, 2.25rem);
+  gap: 0.65rem 1rem;
+}
+
 .masthead-menu {
   display: none;
 }
@@ -166,7 +171,7 @@
     display: flex;
     flex-direction: column;
     position: sticky;
-    top: 4.75rem;
+    top: 3.85rem;
     align-self: start;
     max-height: calc(100vh - 5.25rem);
     overflow-y: auto;
@@ -917,4 +922,283 @@
 
 .quick-link-title {
   flex: 1;
+}
+
+/* —— Skeleton loading —— */
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-block {
+  display: block;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--border) 70%, transparent) 0%,
+    color-mix(in srgb, var(--secondary) 90%, var(--card)) 50%,
+    color-mix(in srgb, var(--border) 70%, transparent) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.35s ease-in-out infinite;
+}
+
+.skeleton-block--text {
+  height: 0.75rem;
+}
+
+.skeleton-block--rect {
+  min-height: 2.5rem;
+}
+
+.skeleton-block--circle {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+}
+
+.aqi-skel-number {
+  height: 3.25rem;
+  width: 5.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.aqi-skel-line {
+  width: 70%;
+}
+
+.weather-skel-temp {
+  height: 2.75rem;
+  width: 4.5rem;
+}
+
+/* —— Daily environmental brief —— */
+.env-brief {
+  margin-bottom: 2rem;
+  padding: 1.35rem 1.45rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.env-brief-header h2 {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.env-brief-lead {
+  margin: 0.75rem 0 0.5rem;
+  max-width: 62ch;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.env-brief-windows {
+  margin: 0 0 0.65rem;
+  font-size: 0.88rem;
+  color: var(--accent-readable);
+  font-weight: 500;
+}
+
+.env-brief-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.env-brief-list li + li {
+  margin-top: 0.35rem;
+}
+
+.env-brief-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+}
+
+.env-brief-skel-title {
+  width: 40%;
+  height: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.env-brief-skel-line {
+  width: 95%;
+  margin-bottom: 0.5rem;
+}
+
+.env-brief-skel-line--short {
+  width: 62%;
+}
+
+/* —— Pollutant reference scales —— */
+.pollutant-metric-note {
+  margin: 0.35rem 0 0.65rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.pollutant-scale-track {
+  position: relative;
+  height: 6px;
+  background: var(--border);
+  margin: 0.35rem 0 0.5rem;
+}
+
+.pollutant-scale-fill {
+  display: block;
+  height: 100%;
+  opacity: 0.85;
+}
+
+.pollutant-scale-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 12px;
+  background: var(--foreground);
+  transform: translateX(-1px);
+  transition: left 0.25s ease;
+}
+
+.pollutant-scale-labels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.62rem;
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+.pollutant-scale-ref {
+  margin: 0.45rem 0 0;
+  font-size: 0.65rem;
+  color: var(--text-tertiary);
+}
+
+/* —— Forecast interactives —— */
+.exposure-window-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0 0 0.85rem;
+  padding: 0;
+}
+
+.exposure-window-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+  padding: 0.4rem 0.55rem;
+  cursor: pointer;
+  font: inherit;
+  color: var(--foreground);
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.exposure-window-chip:hover,
+.exposure-window-chip:focus-visible {
+  border-color: var(--accent-readable);
+  background: color-mix(in srgb, var(--secondary) 55%, var(--card));
+  outline: none;
+}
+
+.exposure-window-chip-time {
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.exposure-window-chip-aqi {
+  font-size: 0.68rem;
+  color: var(--text-tertiary);
+}
+
+.exposure-window-empty {
+  margin: 0 0 0.85rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.forecast-chart-wrap:focus-visible {
+  outline: 2px solid var(--accent-readable);
+  outline-offset: 2px;
+}
+
+.forecast-focus-readout {
+  margin: 0.65rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* —— Personal impact snapshot —— */
+.impact-snapshot {
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 1.25rem 1.35rem;
+  align-self: stretch;
+}
+
+.impact-snapshot h2 {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.impact-snapshot-copy {
+  margin: 0.75rem 0 0.5rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  max-width: 42ch;
+}
+
+.impact-snapshot-caution {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #8a4a3a;
+}
+
+.impact-snapshot-foot {
+  margin: 0.65rem 0 0;
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+}
+
+.impact-snapshot-link {
+  margin-top: 0.75rem;
+}
+
+.hero-air-outlook-region {
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--text-tertiary);
+}
+
+.hero-air-outlook-chart-only {
+  margin: 0;
+  max-width: 14ch;
+  text-align: right;
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+  line-height: 1.35;
 }

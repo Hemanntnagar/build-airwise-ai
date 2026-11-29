@@ -13,6 +13,7 @@ type SiteMastheadProps = {
   activeNav: string
   language: AssistantLanguage
   isDemo: boolean
+  layout?: 'default' | 'dashboard'
   onLanguageChange: (language: AssistantLanguage) => void
   onNavigate: (label: NavLabel) => void
   onOpenNav: () => void
@@ -22,10 +23,12 @@ export function SiteMasthead({
   activeNav,
   language,
   isDemo,
+  layout = 'default',
   onLanguageChange,
   onNavigate,
   onOpenNav,
 }: SiteMastheadProps) {
+  const onDashboard = layout === 'dashboard'
   const { theme, toggleTheme } = useTheme()
   const darkMode = theme === 'dark'
   const { mode, profile, firebaseEnabled, authBusy, signIn, signOut, openOnboarding } =
@@ -34,7 +37,7 @@ export function SiteMasthead({
   const displayName = profile.displayName || 'Guest explorer'
 
   return (
-    <header className="site-masthead">
+    <header className={`site-masthead ${onDashboard ? 'site-masthead--dashboard' : ''}`.trim()}>
       <div className="masthead-row">
         <button
           className="mobile-menu masthead-menu"
@@ -51,9 +54,11 @@ export function SiteMasthead({
             <em> field notes</em>
           </span>
         </Link>
-        <Link className="masthead-dashboard-link" href="/dashboard">
-          Dashboard
-        </Link>
+        {onDashboard ? null : (
+          <Link className="masthead-dashboard-link" href="/dashboard">
+            Dashboard
+          </Link>
+        )}
         <p className="masthead-edition" aria-hidden="true">
           Environmental intelligence · {new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}
         </p>
@@ -113,21 +118,23 @@ export function SiteMasthead({
         </div>
       </div>
       <ChapterNav activeNav={activeNav} onNavigate={onNavigate} variant="horizontal" />
-      <div className="masthead-track" aria-live="polite">
-        <span>Workspace</span>
-        <b>{activeNav}</b>
-        <div className="masthead-track-links">
-          <Link className="masthead-home-link" href="/">
-            Home
-          </Link>
-          <Link className="masthead-home-link" href="/about">
-            About
-          </Link>
-          <Link className="masthead-home-link" href="/privacy">
-            Privacy
-          </Link>
+      {!onDashboard ? (
+        <div className="masthead-track" aria-live="polite">
+          <span>Edition</span>
+          <b>{activeNav}</b>
+          <div className="masthead-track-links">
+            <Link className="masthead-home-link" href="/">
+              Home
+            </Link>
+            <Link className="masthead-home-link" href="/about">
+              About
+            </Link>
+            <Link className="masthead-home-link" href="/privacy">
+              Privacy
+            </Link>
+          </div>
         </div>
-      </div>
+      ) : null}
     </header>
   )
 }
