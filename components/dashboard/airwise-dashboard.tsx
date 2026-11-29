@@ -1,5 +1,6 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { AqiCard } from '@/components/dashboard/aqi-card'
@@ -10,7 +11,10 @@ import { DailyPlan } from '@/components/dashboard/daily-plan'
 import { DashboardFooter } from '@/components/dashboard/dashboard-footer'
 import { DashboardQuickLinks } from '@/components/dashboard/dashboard-quick-links'
 import { FamilyProtection } from '@/components/dashboard/family-protection'
-import { ImpactSimulator } from '@/components/dashboard/impact-simulator'
+const ImpactSimulator = dynamic(
+  () => import('@/components/dashboard/impact-simulator').then((mod) => mod.ImpactSimulator),
+  { loading: () => <p className="plan-loading">Loading simulator…</p> },
+)
 import { IndoorAir } from '@/components/dashboard/indoor-air'
 import { PollutantGrid } from '@/components/dashboard/pollutant-grid'
 import { SettingsPanel } from '@/components/dashboard/settings-panel'

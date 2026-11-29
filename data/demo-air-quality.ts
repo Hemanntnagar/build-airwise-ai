@@ -75,24 +75,6 @@ export const DEMO_COMMUNITY_CHALLENGES = [
   },
 ] as const
 
-export const DEMO_COMMUNITY_NOTICE =
-  'DEMO DATA · Community-wide totals are not available in this demo. No personal location or profile is shared.'
-
-export const DEMO_INDOOR_TIPS = [
-  {
-    title: 'Ventilate strategically',
-    detail: 'Open windows when outdoor air is cleaner; keep them closed during high readings.',
-  },
-  {
-    title: 'Use kitchen exhaust',
-    detail: 'Run a vent while cooking, especially when frying or using a gas stove.',
-  },
-  {
-    title: 'Keep dust down',
-    detail: 'Damp-wipe surfaces and avoid indoor smoke; skip ozone-generating devices.',
-  },
-] as const
-
 export const DEMO_SUGGESTED_PROMPTS = [
   {
     label: 'Is it a good time for a walk today?',
