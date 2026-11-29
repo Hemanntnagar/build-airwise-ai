@@ -326,6 +326,37 @@
   background: var(--atmo-sky-horizon, var(--card));
 }
 
+.dispatch-hero-viz-image {
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: center;
+  padding: clamp(0.5rem, 1.5vw, 0.85rem);
+  background: color-mix(in srgb, var(--card) 88%, #d4cfc8);
+}
+
+.dispatch-hero-viz-image-frame {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  padding: 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+}
+
+.dispatch-hero-viz-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  border: 1px solid color-mix(in srgb, var(--border) 85%, var(--foreground));
+  border-radius: 4px;
+}
+
 .hero-air-outlook {
   display: flex;
   flex-direction: column;
@@ -793,6 +824,9 @@
   .dispatch-hero-viz {
     min-height: 8.5rem;
     grid-row: auto;
+  }
+  .dispatch-hero-viz-image {
+    min-height: 10rem;
   }
   .reading-spread,
   .analysis-spread,

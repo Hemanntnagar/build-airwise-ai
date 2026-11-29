@@ -16,13 +16,13 @@ import { PollutantGrid } from '@/components/dashboard/pollutant-grid'
 import { SettingsPanel } from '@/components/dashboard/settings-panel'
 import { TrendPanel } from '@/components/dashboard/trend-panel'
 import { WeatherCard } from '@/components/dashboard/weather-card'
-import { HeroAirOutlook } from '@/components/editorial/hero-air-outlook'
+import Image from 'next/image'
 import { DashboardSideRail } from '@/components/layout/dashboard-side-rail'
 import { MobileNav } from '@/components/layout/mobile-nav'
 import { SiteMasthead } from '@/components/layout/site-masthead'
 import { Notice } from '@/components/ui/notice'
 import { useAirQuality } from '@/hooks/use-air-quality'
-import { CITIES } from '@/lib/cities'
+import { useSelectedCity } from '@/hooks/use-selected-city'
 import { getAqiStatus } from '@/lib/aqi'
 import { useDailyRoutine } from '@/hooks/use-daily-routine'
 import type { AssistantLanguage } from '@/lib/types'
@@ -42,7 +42,7 @@ import { useSession } from '@/providers/session-provider'
 export function AirWiseDashboard() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const [selectedCity, setSelectedCity] = useState(CITIES[0])
+  const { selectedCity, setSelectedCity, resetSelectedCity } = useSelectedCity()
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [language, setLanguage] = useState<AssistantLanguage>('en')
   const [sessionKey, setSessionKey] = useState(0)
@@ -79,7 +79,7 @@ export function AirWiseDashboard() {
   }, [viewParam, router])
 
   function resetSession() {
-    setSelectedCity(CITIES[0])
+    resetSelectedCity()
     setLanguage('en')
     navigate('Overview')
     setMobileNavOpen(false)
@@ -147,13 +147,18 @@ export function AirWiseDashboard() {
         <main className="main-content" id="overview">
         <div className="dashboard-content editorial-canvas">
           <section className="dispatch-hero dashboard-view-hero" aria-label="Today’s briefing">
-            <HeroAirOutlook
-              status={status}
-              cityName={selectedCity.name}
-              aqi={reading.aqi}
-              hourly={reading.hourly}
-              className="dispatch-hero-viz"
-            />
+            <div className="dispatch-hero-viz dispatch-hero-viz-image">
+              <div className="dispatch-hero-viz-image-frame">
+                <Image
+                  src="/dashboard-aqi-hero.png"
+                  alt="Today's air quality with hourly AQI trend"
+                  width={996}
+                  height={526}
+                  className="dispatch-hero-viz-img"
+                  priority
+                />
+              </div>
+            </div>
             <div className="dispatch-hero-body">
               <div className="dispatch-lede">
                 <p className="eyebrow editorial-eyebrow">
