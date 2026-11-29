@@ -1,0 +1,50 @@
+---
+description: How agents should evaluate AirWise AI without reading the whole repo
+alwaysApply: true
+---
+
+# AirWise AI — agent evaluation map
+
+## One-command health check
+
+```bash
+pnpm verify
+```
+
+Runs format check, ESLint, TypeScript, Vitest (71 tests), and production build. **Lint must exit 0** before claiming the codebase is sound.
+
+Optional dead-code scan: `pnpm knip` (informational; shared thresholds/schemas are intentionally ignored).
+
+## Do not read entire files blindly
+
+- **`app/globals.css` (~2200 lines)** — legacy layout CSS plus live dashboard styles. Search for class names instead of ingesting the whole file.
+- **`app/editorial-design.css`** — active dashboard editorial layout; prefer this over legacy globals blocks.
+
+## Entry points
+
+| Area | Path |
+|------|------|
+| Marketing home | `app/page.tsx`, `components/marketing/` |
+| Dashboard shell | `app/dashboard/page.tsx`, `components/dashboard/airwise-dashboard.tsx` |
+| Live data client | `hooks/use-air-quality.ts`, `lib/data/live-reading.ts` |
+| City persistence | `hooks/use-selected-city.ts`, `lib/city/storage.ts` |
+| APIs | `app/api/air-quality`, `assistant`, `daily-routine`, `community/challenges`, `cities/search` |
+| AI safety | `lib/assistant/injection.ts`, `output.ts`, `grounding.ts` |
+
+## Conventions
+
+- Next.js **16** App Router — read `node_modules/next/dist/docs/` before API changes (see root `AGENTS.md`).
+- Paths use `@/` alias to project root.
+- Client persistence: `useSyncExternalStore` + custom event (theme, selected city) — avoid `setState` in `useEffect` for hydration.
+- **recharts** is lazy-loaded via `next/dynamic` in `airwise-dashboard.tsx` (Green Commute view only).
+
+## Recent removals (do not resurrect)
+
+Deleted unused layout era: `sidebar.tsx`, `topbar.tsx`, `metric-card.tsx`, `lib/airwise.ts`, `lib/design/tokens.ts`, `lib/scroll.ts`.
+
+## Tests worth targeting after edits
+
+- `lib/city/storage.test.ts` — city persistence
+- `lib/data/live-reading.integration.test.ts` — air quality pipeline
+- `app/api/*/route.test.ts` — API contracts
+- `e2e/a11y.spec.ts` — WCAG contrast on dashboard

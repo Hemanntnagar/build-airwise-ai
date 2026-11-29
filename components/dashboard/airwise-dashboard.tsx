@@ -11,10 +11,6 @@ import { DailyPlan } from '@/components/dashboard/daily-plan'
 import { DashboardFooter } from '@/components/dashboard/dashboard-footer'
 import { DashboardQuickLinks } from '@/components/dashboard/dashboard-quick-links'
 import { FamilyProtection } from '@/components/dashboard/family-protection'
-const ImpactSimulator = dynamic(
-  () => import('@/components/dashboard/impact-simulator').then((mod) => mod.ImpactSimulator),
-  { loading: () => <p className="plan-loading">Loading simulator…</p> },
-)
 import { IndoorAir } from '@/components/dashboard/indoor-air'
 import { PollutantGrid } from '@/components/dashboard/pollutant-grid'
 import { SettingsPanel } from '@/components/dashboard/settings-panel'
@@ -45,6 +41,11 @@ import {
 } from '@/lib/navigation'
 import { useSession } from '@/providers/session-provider'
 import { useNetworkStatus } from '@/hooks/use-network-status'
+
+const ImpactSimulator = dynamic(
+  () => import('@/components/dashboard/impact-simulator').then((mod) => mod.ImpactSimulator),
+  { loading: () => <p className="plan-loading">Loading simulator…</p> },
+)
 
 export function AirWiseDashboard() {
   const router = useRouter()

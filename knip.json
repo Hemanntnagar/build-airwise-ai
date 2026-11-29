@@ -1,0 +1,15 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "project": ["**/*.{ts,tsx}", "!**/*.test.{ts,tsx}", "!e2e/**"],
+  "ignore": ["lib/calculations/aqi-thresholds.ts", "lib/data/schemas.ts", "lib/routine/schemas.ts"],
+  "ignoreDependencies": ["postcss", "postcss-load-config"],
+  "ignoreExportsUsedInFile": true,
+  "entry": [
+    "app/**/*.{ts,tsx}",
+    "components/**/*.{ts,tsx}",
+    "hooks/**/*.{ts,tsx}",
+    "providers/**/*.{ts,tsx}",
+    "lib/**/*.{ts,tsx}",
+    "data/**/*.{ts,tsx}"
+  ]
+}

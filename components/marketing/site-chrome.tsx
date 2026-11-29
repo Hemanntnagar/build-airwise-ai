@@ -17,8 +17,8 @@ export function MarketingHeader({ variant = 'landing' }: SiteChromeProps) {
         </Link>
         {variant === 'landing' ? (
           <nav className="marketing-nav" aria-label="Site">
-            <a href="/#features">Features</a>
-            <a href="/#how-it-works">How it works</a>
+            <Link href="/#features">Features</Link>
+            <Link href="/#how-it-works">How it works</Link>
             <Link href="/about">About</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/dashboard" className="marketing-nav-cta">
