@@ -16,7 +16,7 @@ import { PollutantGrid } from '@/components/dashboard/pollutant-grid'
 import { SettingsPanel } from '@/components/dashboard/settings-panel'
 import { TrendPanel } from '@/components/dashboard/trend-panel'
 import { WeatherCard } from '@/components/dashboard/weather-card'
-import { AtmosphericSkyline } from '@/components/editorial/atmospheric-skyline'
+import { HeroAirOutlook } from '@/components/editorial/hero-air-outlook'
 import { DashboardSideRail } from '@/components/layout/dashboard-side-rail'
 import { MobileNav } from '@/components/layout/mobile-nav'
 import { SiteMasthead } from '@/components/layout/site-masthead'
@@ -147,11 +147,12 @@ export function AirWiseDashboard() {
         <main className="main-content" id="overview">
         <div className="dashboard-content editorial-canvas">
           <section className="dispatch-hero dashboard-view-hero" aria-label="Today’s briefing">
-            <AtmosphericSkyline
+            <HeroAirOutlook
               status={status}
               cityName={selectedCity.name}
               aqi={reading.aqi}
-              className="dispatch-skyline"
+              hourly={reading.hourly}
+              className="dispatch-hero-viz"
             />
             <div className="dispatch-hero-body">
               <div className="dispatch-lede">
